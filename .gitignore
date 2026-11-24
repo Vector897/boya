@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+*.secret
+API.txt
+
+# 本地部署配置（可能含环境变量值）
+cloudbaserc.local.json
+
+# 文档不入公开仓（只推有功能作用的代码）
+README.md
+
+.DS_Store
+Thumbs.db

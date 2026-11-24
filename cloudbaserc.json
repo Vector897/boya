@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "envId": "hello-test-d3gujp80qb568a831",
+  "functionRoot": "./functions",
+  "functions": [
+    {
+      "name": "auth",
+      "timeout": 20,
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "memorySize": 256,
+      "installDependency": true,
+      "description": "boya OAuth callback"
+    },
+    {
+      "name": "api",
+      "timeout": 20,
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "memorySize": 256,
+      "installDependency": true,
+      "description": "boya archive API"
+    }
+  ]
+}

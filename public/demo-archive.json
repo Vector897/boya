@@ -1,0 +1,706 @@
+{
+  "generatedAt": 1795519055,
+  "note": "示例快照：仅包含公开收藏夹，用于未登录预览",
+  "folderCount": 7,
+  "itemCount": 37,
+  "followeeCount": 25,
+  "contentCount": 2,
+  "folders": [
+    {
+      "token": "1008371458",
+      "title": "生活",
+      "description": "生活小妙招",
+      "isPublic": true,
+      "url": "https://www.zhihu.com/collection/1008371458",
+      "items": [
+        {
+          "type": "answer",
+          "title": "中医为什么提倡禁一切寒凉之物？",
+          "summary": "心率达标的有氧运动急缺，蛋白摄入和钙摄入严重不足，交感神经长期高度紧张，心血管长期亚健康体液循环有障，器官机能长期高度运作甚至代偿，任何一个时期全身必有一个以上部位处于炎症风暴 所以吃“寒凉”食品就会立刻达到消化系统和代谢系统的症状阈值，吃“燥热”食品就会立刻达到免疫系统和循环系统的症状阈值 就这样，一堆人仍不愿意好好体检，不愿意针对体检建议，多运动多睡眠，少吃喝少静坐 反而整各种肝肾毒性很大的草…",
+          "url": "https://www.zhihu.com/answer/1940717463252731868",
+          "createdAt": 1755483100,
+          "favTime": 1795385711,
+          "likeCount": 15399,
+          "author": {
+            "name": "昨日昨日",
+            "url": "https://www.zhihu.com/people/THOY"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "怎样最大程度延长自己的寿命？",
+          "summary": "抛砖引玉，我也来几个，由于我之前开的是板厂，所以建议不要信无醛板，少做全屋定制，如果要做，建议投影一定要少，无醛其实指的是少醛，你面积多了一样有害。还有不一定实木板比颗粒板好，实木多层比颗粒甲醛高的比比皆是，因为实木板其实不是实木，真正的实木是一整块原木。去甲醛只有通风，别的没用。 跑步伤膝盖，但是不动更伤膝盖。运动过量伤身体，但是不动更伤身体。 把你的电脑桌换掉，换成升降桌，很便宜的，却能救你的…",
+          "url": "https://www.zhihu.com/answer/1967015043343321042",
+          "createdAt": 1761752931,
+          "favTime": 1795380959,
+          "likeCount": 18606,
+          "author": {
+            "name": "冰凌疯",
+            "url": "https://www.zhihu.com/people/bing-ling-feng-28"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "人的情绪对健康确实很重要吗？",
+          "summary": "嗯，这也是我长期比较担忧的一件事情。 或许相比知乎上的其他朋友，我已经算是“情绪非常稳定”的人群中，排在TOP位置的人了。 首先，由于我从事技术+在线工作+弹性时间的工作性质，我在95%的情况下，工作对象是电脑上的代码和UI。少数时候跟远方的小伙伴、Providers在线沟通，也只是谈及技术与数据。甚至有的小伙伴已经结识了十年以上，我都不知道对方真名叫个啥。因此，在工作上，我的情绪从来没有过波动。 其次，在家里，由于…",
+          "url": "https://www.zhihu.com/answer/2094014851316303741",
+          "createdAt": 1792032045,
+          "favTime": 1795380943,
+          "likeCount": 685,
+          "author": {
+            "name": "啥都不明白",
+            "url": "https://www.zhihu.com/people/sha-du-bu-ming-bai-32"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "大家都在说存钱和现金流重要，但是万一大印钱通胀怎么办？",
+          "summary": "记住，银行存款利率一旦过高，立刻取出来买黄金。",
+          "url": "https://www.zhihu.com/answer/1991804176079030229",
+          "createdAt": 1767663121,
+          "favTime": 1795380782,
+          "likeCount": 4396,
+          "author": {
+            "name": "千鱼",
+            "url": "https://www.zhihu.com/people/qian-yu-83-79"
+          }
+        },
+        {
+          "type": "pin",
+          "title": "低垂果实要被 AI 摘尽了 目前 AI 在我的研究领域中马上要造成非常严重的危机了。最近几个月，眼看着领域里的人使用 AI， 把原本几年才能做完的方向和题目就要全部做掉了——大家清楚问题和方法的低垂果实几乎都要被摘尽了。 再往后搞必须得开辟新方向了，然而开辟新方向哪有那么容易，现在的方向都是花了好多年时间一点点积累理解才开辟出来的，没有任何积累和理解，就能拿 AI 开辟新方向？恐怕非常困难。现在我的感觉如同站在收…",
+          "summary": "低垂果实要被 AI 摘尽了 目前 AI 在我的研究领域中马上要造成非常严重的危机了。最近几个月，眼看着领域里的人使用 AI， 把原本几年才能做完的方向和题目就要全部做掉了——大家清楚问题和方法的低垂果实几乎都要被摘尽了。 再往后搞必须得开辟新方向了，然而开辟新方向哪有那么容易，现在的方向都是花了好多年时间一点点积累理解才开辟出来的，没有任何积累和理解，就能拿 AI 开辟新方向？恐怕非常困难。现在我的感觉如同站在收…",
+          "url": "https://www.zhihu.com/pin/2106518694553829936",
+          "createdAt": 1795014441,
+          "favTime": 1795379268,
+          "likeCount": 350,
+          "author": {
+            "name": "The West",
+            "url": "https://www.zhihu.com/people/waking-97-31"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么说一个人到了35岁，阶层基本就定型了？",
+          "summary": "对比一下历史上的两位大人物：教员和老蒋。 我们会发现一个非常核心且简单的标准，可以判断一个人在 35 岁之后是走上坡路还是下坡路。 这个标准是：面对困境时的归因路径。 35 岁的分水岭，本质是归因方式的定型 我读教员的传记，发现他 35 岁左右的时候，处境比现在任何一个面临中年危机的职场人都要惨烈。 那时候的他，历经重重艰难考验，走过了一段十分艰难的时期。 秋收起义失败，部队从几千人被打到剩几百人； 上了井冈山，…",
+          "url": "https://www.zhihu.com/answer/1992951887327146917",
+          "createdAt": 1767936757,
+          "favTime": 1795230948,
+          "likeCount": 23819,
+          "author": {
+            "name": "Ghost42",
+            "url": "https://www.zhihu.com/people/ka-a-a-a-a-a-83"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "房子烂手上了，怎么办（武汉）？",
+          "summary": "降价卖，能出手就是赢，换欧元，黄金，八年国土路过，信不信在你。",
+          "url": "https://www.zhihu.com/answer/2273746005",
+          "createdAt": 1639644085,
+          "favTime": 1795230007,
+          "likeCount": 38336,
+          "author": {
+            "name": "唐耀",
+            "url": "https://www.zhihu.com/people/tang-yao-5-56"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "世界的真相是什么?",
+          "summary": "我买的新冠保险，说确诊了给赔5万 [图片] 后来全国都阳了，打电话就说不赔，说合同上写的是新冠病毒肺炎，我不是，我没有肺炎，最多把买保险的钱退给我 [图片] [图片] 我问了家人，还有同样买了保险的网友，他们都说算了，斗不过的，人家法务团队老牛逼了，我连法院门儿都不知道长啥样 我就不服， 应该给我的东西凭啥算了大冬天线下去找银保监举报，还以为管用，以为国家部门能主持正义，毕竟网上都这么说 举报完保险公司打电话说赔200，我就呵呵，银…",
+          "url": "https://www.zhihu.com/answer/3245878852",
+          "createdAt": 1697023431,
+          "favTime": 1795229957,
+          "likeCount": 236454,
+          "author": {
+            "name": "会减肥的阿木木",
+            "url": "https://www.zhihu.com/people/zhu-feng-64-95"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么有些人会相信牢 A（斯奎奇大王）讲的美国底层人民地狱惨状？",
+          "summary": "B站抖音小红书，蛮多博主洗稿我的回答，我一听就听出来了。不用费劲洗的，你们标注一下，来源于我的回答就行，基本原则得搞一下。然后直接用原文就可以了。 我只说语言。 我会说日常英语+行业英语，跨行业就不会了。牢a说“小黄人能清楚说出来哪里疼，白人就说不出来，只能说肚子疼，甚至卖惨都不会说”，你是不是觉得这点很奇怪？其实没问题的，白人就是说不出来。 丘吉尔、罗斯福、奶龙来了也不会说。马斯克都有阅读障碍。自信…",
+          "url": "https://www.zhihu.com/answer/1989683153288335494",
+          "createdAt": 1767157430,
+          "favTime": 1795229690,
+          "likeCount": 43008,
+          "author": {
+            "name": "李柚子",
+            "url": "https://www.zhihu.com/people/li-you-zi-13"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么古代中医把把脉就知道是什么病，这个的原理是什么？",
+          "summary": "我是一个电脑白痴，但是酷爱玩游戏，玩的多了我发现，机箱的震动是有一些规律的。 通常的震动有三种： 第一种：从开机就开始的一种均匀震动，像是老式的木头扇叶风扇，非常的顺滑。 第二种：频率有时高有时低，有时候甚至就没有，频率高的时候震动如同金属摩擦。 第三种：每次开机会震动一下，然后就消失了，后面有时候也会出现。频率很低，像是地震。 我就把三种震动命名为：木震，金震，土震。 我把这种震动的变化，和游戏里面…",
+          "url": "https://www.zhihu.com/answer/101901156533",
+          "createdAt": 1739631941,
+          "favTime": 1795229437,
+          "likeCount": 32643,
+          "author": {
+            "name": "黑夜中的行者",
+            "url": "https://www.zhihu.com/people/softlu"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么一部分人向往广东？",
+          "summary": "我无法理解你们躺平为什么要去农村啊。 去什么鹤岗啊。 暖气费，服装费死贵。 来珠三角啊， 现在房子跌成屎，十万的房子都有，你不想打螺丝， 你找个别墅区当保安啊 别墅区人巨特么少， 一天你都见不到几个人 还包吃. 到手3000多啊 实在不行学学电工，总能混口饭吃～ 这个可比保安强多了！😂 珠三角很多这种地方的 比如清远和广州交界有个地方叫美林湖 适合躺平和养老人员， 环境风景好， 现在那边人很多，吃的也不缺， 有楼巴去…",
+          "url": "https://www.zhihu.com/answer/2087866270200881552",
+          "createdAt": 1790566109,
+          "favTime": 1795228943,
+          "likeCount": 12589,
+          "author": {
+            "name": "欧卡老司机",
+            "url": "https://www.zhihu.com/people/1430529548"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "我已经控制不住对我儿子的厌恶了，咋办?",
+          "summary": "我发现小孩不能玩平板这种东西，纯娱乐设备。马上给他收了撇河里。 就该直接配个电脑，性能别太好，G4560+8GB那种五年前入门办公电脑水平就行，再给块960之类的显卡齐活，接个24寸2K显示器。 电脑联网但不装游戏，看他多长时间能从简中互联网上找到自己想玩的游戏资源。 找到之后肯定玩的特别疯，这时候先假装生气，把网给他断了。 电脑最好是Wi-Fi，去路由器后台里把它IPban了，再把路由器的网线电源线拔掉，看他能不能自己接好…",
+          "url": "https://www.zhihu.com/answer/1989124720747103956",
+          "createdAt": 1767024289,
+          "favTime": 1795228769,
+          "likeCount": 75114,
+          "author": {
+            "name": "Step",
+            "url": "https://www.zhihu.com/people/ling-feng-rui"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么现在全世界都在打仗，只有中国那么稳定？",
+          "summary": "我的朋友，你知道，为什么要打第一次世界大战吗？ 因为先发国家，如英法，已经把能占的殖民地都占了。后发国家，如德国，发展起来的时候，徒有生产力，没有市场。整个世界的产能是高度过剩的。最后就是要通过一场战争来重新分配市场。 但是呢，一战德国打输了。市场没有重新分配。而一战又没有消灭各国的过剩产能。 那怎么办呢，那只有再打一场了。 这就是二战。 被迫破局的一方，永远是很难赢的。因为你要颠覆现状，就要砸掉无…",
+          "url": "https://www.zhihu.com/answer/2023481311780677450",
+          "createdAt": 1775215539,
+          "favTime": 1795228630,
+          "likeCount": 27358,
+          "author": {
+            "name": "冷哲",
+            "url": "https://www.zhihu.com/people/leng-zhe"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "现在干什么能挣钱?",
+          "summary": "富在术数，不在劳身； 利在局势，不在力耕；",
+          "url": "https://www.zhihu.com/answer/44408354326",
+          "createdAt": 1732945375,
+          "favTime": 1795228597,
+          "likeCount": 755,
+          "author": {
+            "name": "水益万物",
+            "url": "https://www.zhihu.com/people/1596382847"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "大家在深圳的一天怎么度过的呢 ？",
+          "summary": "话不多说，直接上数据。 [图片] [图片] [图片] [图片] [图片] [图片] [图片]",
+          "url": "https://www.zhihu.com/answer/2028052694300894211",
+          "createdAt": 1776305441,
+          "favTime": 1795228451,
+          "likeCount": 2443,
+          "author": {
+            "name": "深小财",
+            "url": "https://www.zhihu.com/people/zhang-xian-sheng-72-49"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "在知乎上泡这么久，工作、生活、工资还是没有起色是什么原因？",
+          "summary": "16、17年开始知乎让你转码； 18、19让你赶紧从土木跑路； 20、21知乎让你别买房； 24年知乎让你买小米股票； 现在让你定投美股。 虽然知乎反应比最有眼光的那批人慢一些，但反着知乎走那就是纯有病了。 当然最重要的是从那些嘈杂的声音中找对声音，也比较容易判断，基本看IP就行。 更： 难得有这么多人关注，那么就简单说下自己认为比较正确的事情： 1.中国经济目前的困境是暂时的，但在经济转好前，必然会有一次较大规模的债务…",
+          "url": "https://www.zhihu.com/answer/1926252669573497546",
+          "createdAt": 1752034424,
+          "favTime": 1795228347,
+          "likeCount": 81662,
+          "author": {
+            "name": "Marvelous sky",
+            "url": "https://www.zhihu.com/people/marvelous-sky"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "可不可以扒一扒各个行业的潜规则？",
+          "summary": "1、宾馆，不要问我，朋友来找你，不登记行不行，问了就是不行，不问直接就上去，我就装不知道。KTV，不要问我，能不能带零食进去，问了就是不行，你放在包里偷偷带进去，我也睁一只眼闭一只眼。银行，不要问我，亲属去世怎么取，你不问你就直接输密码取，问了你就慢慢走流程。 2、七天无理由，你只要自己申请七天无理由退换货就好了，寄回商品给仓库，仓库一般都会入库让你退的，不会为难你。 你非要说吊牌没了，下水洗过了，鞋…",
+          "url": "https://www.zhihu.com/answer/2036132299109086282",
+          "createdAt": 1778231769,
+          "favTime": 1795228254,
+          "likeCount": 19797,
+          "author": {
+            "name": "逆鳞",
+            "url": "https://www.zhihu.com/people/zjs715"
+          }
+        }
+      ]
+    },
+    {
+      "token": "1008423271",
+      "title": "万物原理及其思考",
+      "description": "万物不同但道理相通 学习方法论而非方法 思考根源而非表象",
+      "isPublic": true,
+      "url": "https://www.zhihu.com/collection/1008423271",
+      "items": [
+        {
+          "type": "answer",
+          "title": "中国道教现在是什么情况？",
+          "summary": "忽然接到一个外省的电话，开口就是十分热情的“梁先生……”，没听完我就挂了，以为是贷款销售。过会他又打来，说：“你干嘛挂我电话，我是江苏省民宗委的，跟你沟通个事。” 哦，我知道是啥事了。江苏省某道教祖庭皈依费非常离谱地收1000块/人的破事。 根据中国道教协会规定：《道教宫观皈依管理办法》（2025 年）第十五条：“中国道教协会印制皈依证费用可收取工本费，不得将其他无关费用和以营利为目的的费用纳入；不得以任何…",
+          "url": "https://www.zhihu.com/answer/2027808188217530135",
+          "createdAt": 1776247146,
+          "favTime": 1795381363,
+          "likeCount": 12318,
+          "author": {
+            "name": "Jane Eyre",
+            "url": "https://www.zhihu.com/people/liang-ai-jing"
+          }
+        }
+      ]
+    },
+    {
+      "token": "1008371473",
+      "title": "新闻",
+      "description": "与时代接轨，了解窗外大事，置身事内",
+      "isPublic": true,
+      "url": "https://www.zhihu.com/collection/1008371473",
+      "items": [
+        {
+          "type": "answer",
+          "title": "现在的美国就相当于中国明末吗？",
+          "summary": "是的，非常非常的正确。 正确到你想象不到的程度。 因为中国的宋朝和明朝都是资本主义社会，而明末的崩溃是人类历史上第一次的资本主义全球霸权国家的自我崩溃，美国是第二次，英国都算不上。 清朝这种变态政权，其实就是古代低技术层次版本的赛博朋克式社会，大清就是美利坚的未来，这才是真正的入关学。 用宋明资本主义的框架分析中国历史，就像用洪承畴攻破玉门关来分析清朝历史，用癸酉本分析红楼梦一样，没有绝对证据，但绝…",
+          "url": "https://www.zhihu.com/answer/2057949801740817685",
+          "createdAt": 1783433467,
+          "favTime": 1795380336,
+          "likeCount": 24988,
+          "author": {
+            "name": "让子弹飞一会儿",
+            "url": "https://www.zhihu.com/people/zhang-chao-63-98"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么绿皮火车又火了？",
+          "summary": "绿皮火车当年被高铁淘汰的问题现在没有了，剩下的只剩优点了，所以就火了。 绿皮火车当年最大的问题是什么？是一票难求导致的是人山人海，并进而产生的恶劣乘车环境。 比如最高赞提到的“我们单位的小姑娘”，觉得“绿皮火车睡一觉就到家了”，那确实给你感觉没必要为了赶那几个小时而多花几十上百块钱啊。 但问题是，如果放在30年前，你根本抢不到卧铺，甚至连硬座都抢不到，最后只能搞到一张站票，然后站了十几个小时到家，期…",
+          "url": "https://www.zhihu.com/answer/2105587916302989306",
+          "createdAt": 1794791279,
+          "favTime": 1795379500,
+          "likeCount": 15124,
+          "author": {
+            "name": "高群",
+            "url": "https://www.zhihu.com/people/gao-qun-37"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "目前国家对于生育是什么态度？",
+          "summary": "越重要、越关心、优先级越高的事情，就会越强调！我统计了 十五五规划方案全文，检索了一些关键词，按照出现的数量多少排序：“科技”在规划中出现121次； “技术”在规划中出现83次； 经济发展的三驾马车：“投资”81次；“消费”73次；“出口”6次。 “绿色”在规划中出现55次； “金融”在规划中出现52次； “农业”在规划中出现50次； “能源”在规划中出现40次； “人工智能”在规划中出现30次； “国家安全”22次，“国防…",
+          "url": "https://www.zhihu.com/answer/2054857509962359364",
+          "createdAt": 1782696207,
+          "favTime": 1795379306,
+          "likeCount": 35732,
+          "author": {
+            "name": "肥肥狗",
+            "url": "https://www.zhihu.com/people/longer2018"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "大俄与老美会联手吗？",
+          "summary": "我做个预测吧， 最早明年9月份 ~ 最晚2026年9月份 ， 中、美 、 俄 会坐下来一起谈判( 新的雅尔塔)： 1 俄罗斯 吞下乌克兰大部分，并停火 2 欧洲能源命脉全部交给美国。 欧洲 当一盘菜分了， 尝试恢复中国贸易吧， 尽早站队能尽早恢复 3 而 中东由中、俄接手 ，当然是以中为核心，打通到欧洲的贸易通道。 未来塞尔维亚、匈牙利早站队的，会吃的很香。<我们只是为了贸易通道，不会插手太多，尤其是军事> 4 美国放弃第二岛链以西，…",
+          "url": "https://www.zhihu.com/answer/84858355008",
+          "createdAt": 1737538225,
+          "favTime": 1795378924,
+          "likeCount": 11377,
+          "author": {
+            "name": "ALEDA393",
+            "url": "https://www.zhihu.com/people/aleda303"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "黄仁勋辞职前为何频频说「随便」「我不在乎」？一家万亿美元科技巨头的掌舵人究竟经历了什么？",
+          "summary": "华裔是这样的，在欧美遇到这种迫害，直接情绪崩溃了，自毁式的摆烂，基本上是不战而降。 相信美国会给他一个公道，他要的是保护家庭，而不是自己。 完全没意识到只有自己反抗，家庭才能保住。 太过温驯，被狼叼住了，就任凭对方处置，好让狼不进羊圈。 实际上这一次对黄仁勋的攻击，并非是所有人所认为的，是因为美国商务部，监控一年找到黄乐是间谍的证据。 真有证据，黄乐和新加坡的倒狗们早就被抓了，美国商务部才是和黄仁勋…",
+          "url": "https://www.zhihu.com/answer/2104906468378124506",
+          "createdAt": 1794628809,
+          "favTime": 1795229970,
+          "likeCount": 5028,
+          "author": {
+            "name": "zimmer",
+            "url": "https://www.zhihu.com/people/zimmerxian-sheng"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "如果王健林高峰时不扩张，依靠全国几百个万达广场收租，能否守住万达这片江山?",
+          "summary": "万达的问题其实根本就不在于万达本身， 而是王健林当年急于资产出逃才导致的。 那是人民币汇率最高外汇储备最多时候， 上面放松了对人民币出海的很多种限制。 甚至还鼓励资产出海来缓解人民币升值， 这一放松就像大坝决堤瞬间就资产出逃。 万达复星安邦这些大财团马上行动起来， 争先恐后出海疯狂购买海外的各种资产。 要是他们光花自己的钱扫货那也就罢了， 问题是这些财团做得真太过分太离谱了。 他们在国内疯狂负债借贷款发债…",
+          "url": "https://www.zhihu.com/answer/1983930139655020928",
+          "createdAt": 1765785804,
+          "favTime": 1795228366,
+          "likeCount": 36886,
+          "author": {
+            "name": "万金油",
+            "url": "https://www.zhihu.com/people/wan-jin-you-39"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么大家这么关注APEC会议？",
+          "summary": "外交无小事，细节见态度。 请品鉴： [图片]",
+          "url": "https://www.zhihu.com/answer/2106791289471628762",
+          "createdAt": 1795078185,
+          "favTime": 1795228221,
+          "likeCount": 10971,
+          "author": {
+            "name": "古德阿夫兔",
+            "url": "https://www.zhihu.com/people/fu-hai-tao-71"
+          }
+        }
+      ]
+    },
+    {
+      "token": "1008371450",
+      "title": "职业规划",
+      "description": "指导最近三年的职业规划",
+      "isPublic": true,
+      "url": "https://www.zhihu.com/collection/1008371450",
+      "items": [
+        {
+          "type": "answer",
+          "title": "目前国家对于生育是什么态度？",
+          "summary": "越重要、越关心、优先级越高的事情，就会越强调！我统计了 十五五规划方案全文，检索了一些关键词，按照出现的数量多少排序：“科技”在规划中出现121次； “技术”在规划中出现83次； 经济发展的三驾马车：“投资”81次；“消费”73次；“出口”6次。 “绿色”在规划中出现55次； “金融”在规划中出现52次； “农业”在规划中出现50次； “能源”在规划中出现40次； “人工智能”在规划中出现30次； “国家安全”22次，“国防…",
+          "url": "https://www.zhihu.com/answer/2054857509962359364",
+          "createdAt": 1782696207,
+          "favTime": 1795379306,
+          "likeCount": 35732,
+          "author": {
+            "name": "肥肥狗",
+            "url": "https://www.zhihu.com/people/longer2018"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么说一个人到了35岁，阶层基本就定型了？",
+          "summary": "对比一下历史上的两位大人物：教员和老蒋。 我们会发现一个非常核心且简单的标准，可以判断一个人在 35 岁之后是走上坡路还是下坡路。 这个标准是：面对困境时的归因路径。 35 岁的分水岭，本质是归因方式的定型 我读教员的传记，发现他 35 岁左右的时候，处境比现在任何一个面临中年危机的职场人都要惨烈。 那时候的他，历经重重艰难考验，走过了一段十分艰难的时期。 秋收起义失败，部队从几千人被打到剩几百人； 上了井冈山，…",
+          "url": "https://www.zhihu.com/answer/1992951887327146917",
+          "createdAt": 1767936757,
+          "favTime": 1795230948,
+          "likeCount": 23819,
+          "author": {
+            "name": "Ghost42",
+            "url": "https://www.zhihu.com/people/ka-a-a-a-a-a-83"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么说一个人到了35岁，阶层基本就定型了？",
+          "summary": "没必要到35岁的。 很多人25岁就定型了，因为他们的认知限于某种不断重复的生活，而不会再有迭代了，甚至会在这种不断重复的舒适区中，用过拟合的熟练度不断伪装某种睿智的样子，你可能听说过一些案例，貌似支持一种所谓的多大年纪都可以成功。 比如， 刘邦一直到40多岁，还只是泗水亭的亭长，相当于现在的派出所一把手。 后来他48岁“高龄”起兵造反，最终建立了延续四百余年的汉朝。 听起来是不是很励志，是不是可以看成平庸者…",
+          "url": "https://www.zhihu.com/answer/1984309057906038275",
+          "createdAt": 1765876146,
+          "favTime": 1795230936,
+          "likeCount": 2117,
+          "author": {
+            "name": "墨苍离",
+            "url": "https://www.zhihu.com/people/canglimo"
+          }
+        }
+      ]
+    },
+    {
+      "token": "1008371435",
+      "title": "Agent",
+      "description": "助力通用人工智能的诞生与应用",
+      "isPublic": true,
+      "url": "https://www.zhihu.com/collection/1008371435",
+      "items": [
+        {
+          "type": "article",
+          "title": "有没有质量高一点儿的ai agent开发课？",
+          "summary": "直接看知乎知学堂的ai agent开发课就成，别看那些虚不拉几、只讲概念的低脂ai课。申领入口：乎子新出的ai agent开发课，没有套路，戳卡加微信领取就ok， 里面不仅有大厂项目实战，还有电子版ai agent资料+面经，从需求拆解到部署上线全覆盖，比我们公司的入职培训还全。 [图片] 下面说下推荐原因和食用tips～1、讲的比较实在。现在市面上的ai agent课分三种，第一种是概念课，跟你讲智能体、规划、反思这些词，听完你还是不知道代码从哪…",
+          "url": "https://zhuanlan.zhihu.com/p/2028152954650191252",
+          "createdAt": 1776333619,
+          "favTime": 1795228987,
+          "likeCount": 2601,
+          "author": {
+            "name": "职场小黑码字ing",
+            "url": "https://www.zhihu.com/people/66-91-56-41-48"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "怎么成为一个 ai agent 工程师？",
+          "summary": "现在很多人嘴上喊“我要转 AI”，结果每天干的事却是收藏一堆教程、刷一堆概念、看一堆“LLM 从入门到精通”，然后继续焦虑、继续拖延、继续投简历没回音。 但真正把工资拉上去的人，往往干的很简单，那就是跟着商业项目做出一个能跑、能用、能落地的 Agent。AI Agent 工程师岗位，今年真的属于窗口期拉满。你会发现公司问的越来越少是“你会不会训练模型”，问的越来越多的反而是 你能不能把大模型接到业务里？能不能让它自己调…",
+          "url": "https://www.zhihu.com/answer/2003232153480226496",
+          "createdAt": 1770387763,
+          "favTime": 1795228970,
+          "likeCount": 18554,
+          "author": {
+            "name": "啦啦啦啦",
+            "url": "https://www.zhihu.com/people/11-11-98-14"
+          }
+        },
+        {
+          "type": "article",
+          "title": "知乎智能搜索还能这么玩？3 个 Skill 解锁新玩法！",
+          "summary": "🚀 知乎智能搜索服务 API 全新上线！搜索更全面，信源更权威，接入更便捷！ 知乎数据开放平台现已提供了全面的多种搜索 API 能力，支持全网搜索、知乎搜索、还支持上传资料到知识库进行向量检索，让 AI 结合可信内容与专属知识库，开展更深入的搜索与研究。 🛡️ 搜索结果更可信 全网搜索和知乎搜索 API 中还会提供内容的权威等级，帮助 AI 从海量搜索结果中快速识别高质量、可信赖的信源，让研究结果更有依据。 🎁 低价…",
+          "url": "https://zhuanlan.zhihu.com/p/2103916806142259391",
+          "createdAt": 1794394870,
+          "favTime": 1795228961,
+          "likeCount": 189,
+          "author": {
+            "name": "知乎产品情报局",
+            "url": "https://www.zhihu.com/people/zhi-hu-chan-pin-qing-bao-ju"
+          }
+        }
+      ]
+    },
+    {
+      "token": "1008371462",
+      "title": "技术",
+      "description": "代码不离手，经常性升级老本行的知识库",
+      "isPublic": true,
+      "url": "https://www.zhihu.com/collection/1008371462",
+      "items": [
+        {
+          "type": "answer",
+          "title": "为什么古代中医把把脉就知道是什么病，这个的原理是什么？",
+          "summary": "我是一个电脑白痴，但是酷爱玩游戏，玩的多了我发现，机箱的震动是有一些规律的。 通常的震动有三种： 第一种：从开机就开始的一种均匀震动，像是老式的木头扇叶风扇，非常的顺滑。 第二种：频率有时高有时低，有时候甚至就没有，频率高的时候震动如同金属摩擦。 第三种：每次开机会震动一下，然后就消失了，后面有时候也会出现。频率很低，像是地震。 我就把三种震动命名为：木震，金震，土震。 我把这种震动的变化，和游戏里面…",
+          "url": "https://www.zhihu.com/answer/101901156533",
+          "createdAt": 1739631941,
+          "favTime": 1795229437,
+          "likeCount": 32643,
+          "author": {
+            "name": "黑夜中的行者",
+            "url": "https://www.zhihu.com/people/softlu"
+          }
+        }
+      ]
+    },
+    {
+      "token": "1008371517",
+      "title": "梗meme",
+      "description": "奇思妙想，神奇发言",
+      "isPublic": true,
+      "url": "https://www.zhihu.com/collection/1008371517",
+      "items": [
+        {
+          "type": "answer",
+          "title": "大家都说新疆会是下一个深圳你认同吗?",
+          "summary": "唉朋友，我真正的朋友，你是不是吃到假羊肉了，撒样子的话你嘴里出来了。 深圳是什么地方？ 深圳的跟前香港有呢，香港是英国人打的基础，老外通过香港一个小小的地方和大陆进行贸易。 哦吼，一个大大的市场所有人从一个小小的门过，门卫就肥了啊。 领导人一看，这样子不行，我们要建设大陆。 一个圈画一下，马上，产业，贸易转移，政策支持。 深圳富了以后，后面的珠海，佛山，中山，广州，哈拉马斯全部带动起来。 所以我在深圳…",
+          "url": "https://www.zhihu.com/answer/1974455002631251543",
+          "createdAt": 1763526756,
+          "favTime": 1795230968,
+          "likeCount": 65743,
+          "author": {
+            "name": "天山赤玉",
+            "url": "https://www.zhihu.com/people/TSCY0572"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "房子烂手上了，怎么办（武汉）？",
+          "summary": "相信我，能最高点接盘的人，一般会熬到最低点割肉。",
+          "url": "https://www.zhihu.com/answer/1958927817740879658",
+          "createdAt": 1759824786,
+          "favTime": 1795230017,
+          "likeCount": 12509,
+          "author": {
+            "name": "稳重的男士",
+            "url": "https://www.zhihu.com/people/74-74-68-42-28"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么高铁 F 座最受欢迎？",
+          "summary": "A座锻炼膀胱、B座磨砺社恐，C座培养耐心，D座缓解尿频，F座训练颈椎",
+          "url": "https://www.zhihu.com/answer/1932187288164610452",
+          "createdAt": 1753449347,
+          "favTime": 1795229574,
+          "likeCount": 25903,
+          "author": {
+            "name": "黑白配",
+            "url": "https://www.zhihu.com/people/blackwithwhite"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么高铁 F 座最受欢迎？",
+          "summary": "弱者才喜欢躲避，强者就追求输出 寻衅滋事负有法律责任 座位反击毫无成本风险 我就喜欢B座 风险意味着机遇，付出代表着收获 两面夹击不存在的，我两头作战 谁倒我身上我就对着倒回去 谁撞我我撞谁，谁吃泡面我就吃臭豆腐 A座靠窗不用扶手，所以扶手是我的 C座过道扶手无用，所以扶手是b的 有需要的我文明礼貌可以让 朕不让的你不能抢 两边有礼貌，我就有素质 两边没礼貌，我就伸肘子 A座没礼貌，别想上厕所 C座没礼貌，我就屎尿…",
+          "url": "https://www.zhihu.com/answer/1943260734076228508",
+          "createdAt": 1756089463,
+          "favTime": 1795229558,
+          "likeCount": 47821,
+          "author": {
+            "name": "红护",
+            "url": "https://www.zhihu.com/people/tian-yuan-nan-quan-51"
+          }
+        },
+        {
+          "type": "answer",
+          "title": "为什么闲鱼这么万能？",
+          "summary": "隐形纱门坏了，找了个师傅，报价500。 说里面的塑料链条断了，框料需要重做。 在咸鱼搜了搜，有人报价50，只要零件没丢，包修好。 下单后来了一个戴棒球帽的小哥，三下五除二地拆下门框，取出链条。 结果发现其中一节链条损坏了，没有配件很难修好。 一转头，看见我家的电脑和3D打印机，问能用吗？ 得到肯定答复后，小哥掏出手机，熟练地扫描，建模，最后打印出一节一模一样的链条。 装上后果然能用。 我震惊于小哥的手艺和创造…",
+          "url": "https://www.zhihu.com/answer/2059200469143130893",
+          "createdAt": 1783731649,
+          "favTime": 1795228305,
+          "likeCount": 14380,
+          "author": {
+            "name": "木寸上春树",
+            "url": "https://www.zhihu.com/people/mu-cun-shang-chun-shu"
+          }
+        }
+      ]
+    }
+  ],
+  "followees": [
+    {
+      "name": "千鱼",
+      "url": "https://www.zhihu.com/people/qian-yu-83-79",
+      "headline": "",
+      "followerCount": 343
+    },
+    {
+      "name": "ALEDA393",
+      "url": "https://www.zhihu.com/people/aleda303",
+      "headline": "熊猫刷牙平台",
+      "followerCount": 3241
+    },
+    {
+      "name": "Duncan Zhang",
+      "url": "https://www.zhihu.com/people/duncanzhang",
+      "headline": "锦衣夜行，无欲则刚",
+      "followerCount": 53125
+    },
+    {
+      "name": "铁芒萁的研习社",
+      "url": "https://www.zhihu.com/people/dong-xiao-fang-33",
+      "headline": "萁[qí]  教龄9年，教师职业成长、教师个性问题请走咨询| 公Z号  铁芒萁的师研社",
+      "followerCount": 23877
+    },
+    {
+      "name": "阿凯的清醒人间",
+      "url": "https://www.zhihu.com/people/7-15-89-11-22",
+      "headline": "人性/权谋/突破 ｜@阿凯财富论 大号。",
+      "followerCount": 4540
+    },
+    {
+      "name": "剪哥",
+      "url": "https://www.zhihu.com/people/yi-qia-luo-si-de-ai-tan",
+      "headline": "月入百万｜非对称套利主义操盘手｜见主页置顶",
+      "followerCount": 79285
+    },
+    {
+      "name": "暮霭",
+      "url": "https://www.zhihu.com/people/mu-ai-27-71",
+      "headline": "一个庸俗的人",
+      "followerCount": 9339
+    },
+    {
+      "name": "晏北",
+      "url": "https://www.zhihu.com/people/ke-ke-neng-xing",
+      "headline": "公众号: 晏小北  ☞ 理解芯片，理解经济",
+      "followerCount": 37376
+    },
+    {
+      "name": "达摩君子",
+      "url": "https://www.zhihu.com/people/wx32934567d68c5755",
+      "headline": "极致匠心、传播正能量、感谢关注",
+      "followerCount": 33313
+    },
+    {
+      "name": "Ghost42",
+      "url": "https://www.zhihu.com/people/ka-a-a-a-a-a-83",
+      "headline": "赛博艺术家",
+      "followerCount": 4366
+    },
+    {
+      "name": "豆子",
+      "url": "https://www.zhihu.com/people/b9w0lxu",
+      "headline": "",
+      "followerCount": 205
+    },
+    {
+      "name": "小舟",
+      "url": "https://www.zhihu.com/people/er-shi-xiong-20-68",
+      "headline": "江海寄余生",
+      "followerCount": 3425
+    },
+    {
+      "name": "忽如远行客",
+      "url": "https://www.zhihu.com/people/qiao-wei-chen-68",
+      "headline": "一句话进行情绪输出。",
+      "followerCount": 4224
+    },
+    {
+      "name": "梁燃",
+      "url": "https://www.zhihu.com/people/liang-ran-55",
+      "headline": "摄影师是服务业，可知乎的分类里只有艺术娱乐",
+      "followerCount": 117578
+    },
+    {
+      "name": "罗罗",
+      "url": "https://www.zhihu.com/people/wo-shi-lu-ren-jia-1",
+      "headline": "知乎反诈第1人，10年为10万人科普答疑解惑，一直在线！",
+      "followerCount": 133845
+    },
+    {
+      "name": "斯帕不爱卷",
+      "url": "https://www.zhihu.com/people/superjasper",
+      "headline": "投资者｜个人财富管理｜公众号同名",
+      "followerCount": 36693
+    },
+    {
+      "name": "读书的千早爱音",
+      "url": "https://www.zhihu.com/people/xiao-ming-39-42-12",
+      "headline": "公号加群【不爱读书的喜羊羊】 交流群982650079",
+      "followerCount": 24354
+    },
+    {
+      "name": "林大路",
+      "url": "https://www.zhihu.com/people/2br2",
+      "headline": "铁粉锁定公众号：野生实验室 视频4K发B站 知乎林大路",
+      "followerCount": 109388
+    },
+    {
+      "name": "Ace Zhu",
+      "url": "https://www.zhihu.com/people/ace-zh",
+      "headline": "",
+      "followerCount": 194126
+    },
+    {
+      "name": "zimmer",
+      "url": "https://www.zhihu.com/people/zimmerxian-sheng",
+      "headline": "人这一生万里山河，绵延不绝浮沉无曳。",
+      "followerCount": 28801
+    },
+    {
+      "name": "会减肥的阿木木",
+      "url": "https://www.zhihu.com/people/zhu-feng-64-95",
+      "headline": "增肥90斤后重新减肥，让你看看打工人是怎么轻松吃瘦的",
+      "followerCount": 15824
+    },
+    {
+      "name": "叶泊枫",
+      "url": "https://www.zhihu.com/people/Yefeng7",
+      "headline": "我们在经历一场文艺复兴",
+      "followerCount": 690515
+    },
+    {
+      "name": "腾讯研究院",
+      "url": "https://www.zhihu.com/people/teng-xun-yan-jiu-yuan-28",
+      "headline": "坚守开放、包容、前瞻的研究视野，致力成为现代科技与社会人文交叉汇聚的研究平台",
+      "followerCount": 28558
+    },
+    {
+      "name": "万金油",
+      "url": "https://www.zhihu.com/people/wan-jin-you-39",
+      "headline": "特产猎人源头团购wanjinyoudewanshiwu",
+      "followerCount": 561615
+    },
+    {
+      "name": "知乎日报",
+      "url": "https://www.zhihu.com/people/zhi-hu-ri-bao-51-41",
+      "headline": "",
+      "followerCount": 397133328
+    }
+  ]
+}

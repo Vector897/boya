@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伯牙 · 你的知乎知识档案</title>
+<meta name="description" content="把你在知乎留下的痕迹——收藏、关注、创作——整理成一份可读、可检索、可带走的个人知识档案。">
+<style>
+  :root{
+    --bg:#0f1115; --panel:#161a21; --line:#242a34;
+    --fg:#e8eaed; --dim:#9aa3af; --faint:#6b7280;
+    --accent:#4c8dff; --accent-dim:#1e3a6b;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#fbfbfd; --panel:#fff; --line:#e6e8ec;
+           --fg:#1a1d23; --dim:#5b6472; --faint:#8b93a1;
+           --accent:#2563eb; --accent-dim:#dbe6ff; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+  header{padding:72px 0 8px}
+  .mark{font-size:13px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.2;margin:14px 0 0;font-weight:650}
+  .sub{color:var(--dim);margin:14px 0 0;font-size:17px;max-width:38em}
+
+  .entries{display:grid;gap:12px;grid-template-columns:1fr;margin:36px 0 10px}
+  @media(min-width:620px){ .entries{grid-template-columns:1fr 1fr} }
+  .entry{display:block;width:100%;text-align:left;cursor:pointer;
+         background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+         padding:20px;color:inherit;font:inherit;transition:border-color .15s,transform .15s}
+  .entry:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .entry .t{font-weight:600;font-size:17px}
+  .entry .d{color:var(--dim);font-size:14px;margin-top:6px}
+  .entry.primary{border-color:var(--accent-dim)}
+
+  /* 权限边界说明 —— 知乎 OAuth 没有 scope，这行字是用户敢不敢授权的关键 */
+  .scope{margin:14px 0 0;color:var(--faint);font-size:13px;line-height:1.7;max-width:40em}
+  .scope b{color:var(--dim);font-weight:600}
+
+  section{margin:56px 0}
+  h2{font-size:14px;letter-spacing:.14em;color:var(--faint);
+     text-transform:uppercase;font-weight:600;margin:0 0 16px}
+
+  .state{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+         padding:28px;color:var(--dim);font-size:15px}
+  .state.err{border-color:#7f3030;color:#f0a8a8}
+  .spin{display:inline-block;width:14px;height:14px;margin-right:9px;vertical-align:-2px;
+        border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;
+        animation:sp .7s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  .stats{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:620px){ .stats{grid-template-columns:repeat(4,1fr)} }
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .stat .n{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}
+  .stat .l{color:var(--faint);font-size:13px;margin-top:2px}
+
+  .folders{display:grid;gap:10px}
+  .folder{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .folder .fh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .folder .fn{font-weight:600}
+  .folder .fc{color:var(--faint);font-size:13px;white-space:nowrap}
+  .folder .fd{color:var(--dim);font-size:14px;margin-top:5px}
+  .items{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+  .items a{color:var(--dim);text-decoration:none;font-size:14px;
+           display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .items a:hover{color:var(--accent);text-decoration:underline}
+  .items .by2{color:var(--faint)}
+  .items .more{color:var(--faint);font-size:13px}
+  .priv{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;
+        background:var(--accent-dim);color:var(--accent);font-size:11px;vertical-align:1px}
+
+  /* 主题卡：系统提议 → 用户拍板。未定/认下/排除三种状态要一眼区分 */
+  .tnote{color:var(--dim);font-size:14px;line-height:1.75;margin:0 0 16px;max-width:42em}
+  .tnote b{color:var(--fg);font-weight:600}
+  .themes{display:grid;gap:12px}
+  .theme{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+         padding:18px;transition:border-color .15s,opacity .15s}
+  .theme.ok{border-color:var(--accent)}
+  .theme.no{opacity:.45}
+  .theme .tn{font-weight:650;font-size:18px}
+  .theme .ts{color:var(--dim);font-size:14.5px;margin-top:6px}
+  .theme .evh{color:var(--faint);font-size:12px;letter-spacing:.12em;
+              text-transform:uppercase;margin:14px 0 7px}
+  .theme .ev{margin:0;padding:0 0 0 2px;list-style:none;display:grid;gap:6px}
+  .theme .ev li{color:var(--dim);font-size:13.5px;overflow:hidden;
+                text-overflow:ellipsis;white-space:nowrap}
+  .theme .ev li::before{content:"·";margin-right:8px;color:var(--faint)}
+  .theme .ev a{color:var(--dim);text-decoration:none}
+  .theme .ev a:hover{color:var(--accent);text-decoration:underline}
+  .ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+       margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ask .q{color:var(--faint);font-size:13px;margin-right:2px}
+  .btn{cursor:pointer;font:inherit;font-size:13px;padding:5px 14px;border-radius:999px;
+       background:transparent;border:1px solid var(--line);color:var(--dim);
+       transition:border-color .15s,color .15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.on{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);font-weight:600}
+  .tedit{display:grid;gap:8px;margin-top:4px}
+  .tedit input,.tedit textarea{font:inherit;background:var(--bg);color:var(--fg);
+       border:1px solid var(--accent);border-radius:9px;padding:8px 11px;width:100%}
+  .tedit textarea{font-size:14.5px;min-height:62px;resize:vertical}
+  /* 用户拍板后的那句话 —— 作者是用户，不是模型，措辞上必须说清楚 */
+  .verdict{background:var(--accent-dim);border-radius:var(--radius);
+           padding:16px 18px;margin:0 0 14px;font-size:15px;line-height:1.7;color:var(--fg)}
+  .verdict .by{display:block;margin-top:7px;color:var(--accent);font-size:12.5px}
+
+  /* 检索与导出的工具条 */
+  .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+  .q{flex:1;min-width:220px;font:inherit;font-size:15px;padding:10px 14px;
+     background:var(--panel);color:var(--fg);border:1px solid var(--line);
+     border-radius:999px;outline:none;transition:border-color .15s}
+  .q:focus{border-color:var(--accent)}
+  .q:disabled{opacity:.5;cursor:not-allowed}
+  .qhint{color:var(--faint);font-size:13px;white-space:nowrap}
+  mark{background:var(--accent-dim);color:var(--accent);border-radius:3px;padding:0 2px}
+  .btn.big{font-size:14px;padding:9px 18px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn:disabled:hover{border-color:var(--line);color:var(--dim)}
+  /* 命中结果：扁平列表，每条标明出自哪个夹子 */
+  .hits{display:grid;gap:8px}
+  .hit{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 15px}
+  .hit a{color:var(--fg);text-decoration:none;font-size:15px;display:block}
+  .hit a:hover{color:var(--accent)}
+  .hit .meta{color:var(--faint);font-size:12.5px;margin-top:5px}
+  .hit .tag{display:inline-block;padding:1px 8px;border-radius:999px;
+            background:var(--accent-dim);color:var(--accent);font-size:11.5px;margin-right:7px}
+  .items .more{color:var(--faint);font-size:13px}
+  .items .more[data-open],.items .more[data-close]{color:var(--accent);cursor:pointer}
+  .items .more[data-open]:hover,.items .more[data-close]:hover{text-decoration:underline}
+
+  /* 小节内的次级标题 */
+  .subh{color:var(--faint);font-size:12px;letter-spacing:.12em;
+        text-transform:uppercase;margin:20px 0 9px}
+
+  /* 收藏时间线：纯 CSS 柱，不引图表库，保持零构建 */
+  .tl{display:grid;gap:9px}
+  .tlrow{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:12px}
+  .tlrow .lab{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;
+              text-align:right;white-space:nowrap}
+  .tlbar{height:12px;background:var(--accent-dim);border-radius:999px;min-width:6px}
+  .tlbar>i{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .tlrow .cnt{color:var(--faint);font-size:12.5px;
+              font-variant-numeric:tabular-nums;white-space:nowrap}
+  .recent{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .recent li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+  .recent .rd{color:var(--faint);font-size:12.5px;
+              font-variant-numeric:tabular-nums;white-space:nowrap}
+  .recent a{color:var(--dim);text-decoration:none;font-size:14px;
+            overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recent a:hover{color:var(--accent);text-decoration:underline}
+
+  /* 关注的人：name + headline + 关注者数 */
+  .flw{display:grid;gap:9px}
+  @media(min-width:620px){ .flw{grid-template-columns:1fr 1fr} }
+  .flwc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .flwc .fln{font-weight:600;font-size:15px}
+  .flwc .fln a{color:inherit;text-decoration:none}
+  .flwc .fln a:hover{color:var(--accent)}
+  .flwc .flh{color:var(--dim);font-size:13px;margin-top:3px;
+             overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .flwc .flf{color:var(--faint);font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}
+
+  footer{margin:72px 0 48px;padding-top:22px;border-top:1px solid var(--line);
+         color:var(--faint);font-size:13px}
+  .demo-flag{display:none;margin:0 0 20px;padding:11px 15px;border-radius:10px;
+             background:var(--accent-dim);color:var(--accent);font-size:14px}
+  .demo-flag.on{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .demo-flag .out{cursor:pointer;font:inherit;font-size:13px;padding:4px 13px;border-radius:999px;
+                  background:transparent;border:1px solid currentColor;color:inherit;opacity:.8}
+  .demo-flag .out:hover{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark">BOYA</div>
+    <h1>你的知乎知识档案</h1>
+    <p class="sub">收藏夹是一份诚实的「我想学什么」，但它只进不出。伯牙把你在知乎留下的痕迹整理成一份可读、可检索、可带走的档案。</p>
+
+    <div class="entries">
+      <!-- 抄自 S2 二等奖「知乎·回响」：示例入口是一级入口，不是藏起来的 debug 模式 -->
+      <button class="entry primary" id="btn-demo">
+        <div class="t">先看一个示例 →</div>
+        <div class="d">不用登录，完整看一遍档案长什么样</div>
+      </button>
+      <!-- 登录和 API 都在云函数域名下，和静态托管不是同一个域名，必须写全 -->
+      <a class="entry" id="btn-login" href="#">
+        <div class="t">用知乎账号登录 →</div>
+        <div class="d">生成属于你自己的档案</div>
+      </a>
+    </div>
+
+    <!-- 腾讯云默认域名对浏览器跳转强制插一个「风险提醒」中间页（HTTP 404），
+         去不掉（唯一办法是自定义域名+ICP备案）。预先告知，避免用户以为登录失败。 -->
+    <p class="scope" style="margin-top:12px">
+      跳转过程中如果出现腾讯云测试域名的「风险提醒」页面，点一下「确定访问」就能继续，不是登录失败。
+    </p>
+
+    <p class="scope">
+      <b>伯牙只读不写。</b>
+      授权后仅读取你的收藏夹、关注列表与创作列表用于生成档案，
+      <b>不会进行点赞、关注、评论、发布等任何写操作</b>。
+      档案默认私有，不对外展示；其中可能包含你的私密收藏夹内容，仅你本人可见。
+    </p>
+  </header>
+
+  <div class="demo-flag" id="demo-flag">正在查看示例档案（静态快照，不调用接口）</div>
+  <div class="demo-flag" id="viewer-flag"></div>
+
+  <section>
+    <h2>概览</h2>
+    <div id="overview" class="state"><span class="spin"></span>正在读取档案…</div>
+  </section>
+
+
+  <section>
+    <h2>你最近在意的事</h2>
+    <p class="tnote">
+      下面几条是伯牙从你的收藏里<b>听</b>出来的。
+      它只归纳这些内容讲了什么，<b>不替你判断你是个什么样的人</b>；
+      哪条算数、怎么说更准，<b>由你拍板</b>。
+    </p>
+    <div id="verdict"></div>
+    <div id="themes" class="state">等收藏读完再归纳</div>
+  </section>
+
+  <section>
+    <h2>收藏夹</h2>
+    <div class="tools">
+      <input id="q" class="q" type="search" placeholder="读完后可以在这里搜" disabled
+             autocomplete="off" spellcheck="false">
+      <span id="qhint" class="qhint"></span>
+    </div>
+    <div id="folders" class="state">等待数据</div>
+  </section>
+
+  <section>
+    <h2>收藏时间线</h2>
+    <p class="tnote">
+      你是<b>什么时候</b>把这些收藏下来的。时间线只看<b>收藏动作发生的时间</b>，
+      不看内容本身的新旧——它反映的是你回头翻知乎、动手收藏的节奏。
+    </p>
+    <div id="timeline" class="state">等收藏读完再排时间线</div>
+  </section>
+
+  <section>
+    <h2>你关注的人</h2>
+    <p class="tnote">
+      你在知乎关注了谁，他们各自在做什么——这是你<b>关注领域</b>的样子。
+      下面只罗列这些人的公开简介，<b>不替你归纳你偏好哪个领域</b>，那由你自己看。
+    </p>
+    <div id="followees" class="state">等待数据</div>
+  </section>
+
+  <section>
+    <h2>带走</h2>
+    <p class="tnote">
+      档案是你的。<b>导出一份存在自己手里</b>——Markdown 可以直接丢进 Obsidian、Notion
+      或任何笔记工具继续用；JSON 是完整结构，方便自己再加工。
+      导出在你的浏览器里完成，<b>不经过任何服务器</b>。
+    </p>
+    <div class="tools">
+      <button class="btn big" id="exp-md" disabled>导出 Markdown</button>
+      <button class="btn big" id="exp-json" disabled>导出 JSON</button>
+    </div>
+  </section>
+
+  <footer>
+    伯牙 · 知乎黑客松 S3 参赛作品 · AI × 知识与探索
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const params = new URLSearchParams(location.search);
+  const isDemo = params.get('demo') === '1';
+
+  // 云函数在独立域名下（静态托管是 *.tcloudbaseapp.com，函数是 *.app.tcloudbase.com），
+  // 所以前端调用必须用绝对地址，写 /api 会打到静态托管上变成 404 NoSuchKey。
+  const API_BASE = 'https://hello-test-d3gujp80qb568a831-1537773669.ap-shanghai.app.tcloudbase.com';
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  // ── 概览四个数字。folderCount 先到就先显示，其余后到再补 ──
+  const counts = { folderCount: null, itemCount: null, followeeCount: null, contentCount: null };
+  let overviewReady = false;
+
+  function paintOverview(){
+    const cells = [
+      ['收藏夹', counts.folderCount],
+      ['收藏条目', counts.itemCount],
+      ['关注', counts.followeeCount],
+      ['我的创作', counts.contentCount]
+    ];
+    const html = cells.map(([l,n]) =>
+      '<div class="stat"><div class="n">' +
+      (n == null ? '<span class="spin"></span>' : n) +
+      '</div><div class="l">' + l + '</div></div>'
+    ).join('');
+    if(!overviewReady){
+      $('#overview').outerHTML = '<div id="overview" class="stats">' + html + '</div>';
+      overviewReady = true;
+    } else {
+      $('#overview').innerHTML = html;
+    }
+  }
+
+  function setCount(k, v){ counts[k] = v; paintOverview(); }
+
+  // ── 收藏夹。骨架先铺，内容逐个填 ──
+  function folderShell(f){
+    return '<div class="folder" data-token="' + esc(f.token) + '">' +
+      '<div class="fh">' +
+        '<span class="fn">' + esc(f.title) +
+          (f.isPublic === false ? '<span class="priv">私密</span>' : '') +
+        '</span>' +
+        '<span class="fc" data-role="count"><span class="spin"></span></span>' +
+      '</div>' +
+      (f.description ? '<div class="fd">' + esc(f.description) + '</div>' : '') +
+      '<div data-role="body"></div>' +
+    '</div>';
+  }
+
+  function paintSkeleton(list){
+    if(!list || !list.length){
+      $('#folders').textContent = '还没有收藏夹。去知乎收藏几篇内容，再回来生成档案。';
+      return;
+    }
+    $('#folders').outerHTML =
+      '<div id="folders" class="folders">' + list.map(folderShell).join('') + '</div>';
+  }
+
+  // 两种模式都经过这里登记。检索、导出、主题归纳三个功能共用这一份数据，
+  // 所以只在这一处收口，别处不再各自存一份。
+  function registerFolder(f, items){
+    const list = items || [];
+    folderData.push({
+      token: f.token, title: f.title || '', description: f.description || '',
+      isPublic: f.isPublic, url: f.url || '', items: list
+    });
+    list.forEach(it => {
+      if(!it || !it.title) return;
+      if(!itemUrl.has(it.title)) itemUrl.set(it.title, it.url || '');
+      records.push({
+        title: it.title,
+        folder: f.title || '',
+        url: it.url || '',
+        author: (it.author && it.author.name) || '',
+        summary: it.summary || '',
+        favTime: it.favTime || 0,
+        type: it.type || ''
+      });
+    });
+  }
+
+  function fillFolder(token, items, errMsg){
+    const el = document.querySelector('.folder[data-token="' + CSS.escape(token) + '"]');
+    if(!el) return;
+    const countEl = el.querySelector('[data-role="count"]');
+    const bodyEl = el.querySelector('[data-role="body"]');
+    if(errMsg){
+      countEl.textContent = '读取失败';
+      bodyEl.innerHTML = '<div class="fd" style="color:#d08">' + esc(errMsg) + '</div>';
+      return;
+    }
+    countEl.textContent = items.length + ' 条';
+    const SHOW = 5;
+    const rest = items.length - SHOW;
+    bodyEl.innerHTML = items.length
+      ? '<ul class="items">' + items.slice(0, SHOW).map(it =>
+          '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+          esc(it.title || '(无标题)') +
+          // 同一个问题下可能收了多个回答，标题会重复，靠答主区分
+          (it.author && it.author.name ? '<span class="by2"> · ' + esc(it.author.name) + '</span>' : '') +
+          '</a></li>').join('') +
+          (rest > 0 ? '<li class="more">还有 ' + rest + ' 条</li>' : '') + '</ul>'
+      : '<div class="fd">这个夹子还是空的</div>';
+  }
+
+  function fail(msg){
+    const el = $('#overview');
+    el.className = 'state err';
+    el.textContent = msg;
+    $('#folders').textContent = '—';
+  }
+
+  async function getJSON(url){
+    const res = await fetch(url, { headers: authHeaders(), credentials: 'include' });
+    if(!res.ok){
+      let detail = '';
+      try { detail = (await res.json()).error || ''; } catch(e){}
+      const err = new Error(detail || ('HTTP ' + res.status));
+      err.status = res.status;
+      throw err;
+    }
+    return res.json();
+  }
+
+  // 浏览器侧也要限并发：上游的频率限制是按账号算的，
+  // 一口气发 7 个请求同样会撞 30001。
+  async function runLimited(items, limit, fn){
+    let cursor = 0;
+    await Promise.all(new Array(Math.min(limit, items.length)).fill(0).map(async () => {
+      while(cursor < items.length) await fn(items[cursor++]);
+    }));
+  }
+
+  // ── 主题归纳：系统提议，用户拍板 ───────────────────────────
+  // 这是伯牙与「自动生成画像」类产品的根本分歧，也是它能过合规线的原因：
+  // 模型只归纳「这些内容讲了什么」，从不断言「你是什么人」；
+  // 每条结论都要用户认过，档案里那句话的作者因此是用户自己。
+  // 伯牙听，子期说 —— 弹琴的人点头，这段才算数。
+
+  const records = [];         // 全量条目，检索、导出、归纳、时间线都从这里取
+  const folderData = [];      // 收藏夹原始结构，用于重绘和导出
+  const itemUrl  = new Map(); // 标题 → 原文链接，用于证据回溯
+  let themes = [];
+  let followees = [];         // 关注列表 {name,url,headline,followerCount}
+
+  const MODE  = isDemo ? 'demo' : 'live';
+  const VKEY  = 'boya.verdicts.' + MODE;   // 用户的认定
+  const CKEY  = 'boya.themes.'   + MODE;   // 归纳结果缓存，避免重复计费和等待
+
+  function store(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function recall(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }
+
+  // 标题集合的指纹。收藏变了就重新归纳，没变就用缓存。
+  function fingerprint(list){
+    const str = list.map(i => i.title).sort().join('\u0001');
+    let h = 5381;
+    for(let i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0;
+    return h.toString(36) + '.' + list.length;
+  }
+
+  function saveVerdicts(){
+    const m = {};
+    themes.forEach(t => {
+      if(t.verdict || t.edited) m[t.key] = { v: t.verdict, n: t.name, s: t.summary };
+    });
+    store(VKEY, m);
+  }
+
+  function applyVerdicts(){
+    const m = recall(VKEY) || {};
+    themes.forEach(t => {
+      const saved = m[t.key];
+      if(!saved) return;
+      t.verdict = saved.v || '';
+      if(saved.n) t.name = saved.n;
+      if(saved.s) t.summary = saved.s;
+      t.edited = (t.name !== t.origName || t.summary !== t.origSummary);
+    });
+  }
+
+  function paintVerdict(){
+    const kept = themes.filter(t => t.verdict === 'yes');
+    const box = $('#verdict');
+    if(!kept.length){ box.innerHTML = ''; return; }
+    box.innerHTML =
+      '<div class="verdict">这段时间你在意的是：' +
+      kept.map(t => '<b>' + esc(t.name) + '</b>').join('、') +
+      '。<span class="by">这句话由你认定，不是伯牙替你下的结论。</span></div>';
+  }
+
+  function themeCard(t, i){
+    if(t.editing){
+      return '<div class="theme" data-i="' + i + '">' +
+        '<div class="tedit">' +
+          '<input id="ed-n-' + i + '" value="' + esc(t.name) + '" maxlength="24" placeholder="主题名">' +
+          '<textarea id="ed-s-' + i + '" maxlength="120" placeholder="一句话说明">' + esc(t.summary) + '</textarea>' +
+        '</div>' +
+        '<div class="ask">' +
+          '<button class="btn on" data-act="save" data-i="' + i + '">存下来</button>' +
+          '<button class="btn" data-act="cancel" data-i="' + i + '">算了</button>' +
+        '</div></div>';
+    }
+
+    const ev = t.evidence.map(title => {
+      const u = itemUrl.get(title);
+      const label = esc(title);
+      return '<li>' + (u
+        ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + label + '</a>'
+        : label) + '</li>';
+    }).join('');
+
+    const cls = t.verdict === 'yes' ? ' ok' : t.verdict === 'no' ? ' no' : '';
+
+    return '<div class="theme' + cls + '" data-i="' + i + '">' +
+      '<div class="tn">' + esc(t.name) + '</div>' +
+      '<div class="ts">' + esc(t.summary) + '</div>' +
+      (ev ? '<div class="evh">依据 · ' + t.evidence.length + ' 条收藏</div><ul class="ev">' + ev + '</ul>' : '') +
+      '<div class="ask">' +
+        '<span class="q">' + (t.verdict ? '你已经认过了' : '这条说得准吗？') + '</span>' +
+        '<button class="btn' + (t.verdict === 'yes' ? ' on' : '') + '" data-act="yes" data-i="' + i + '">准</button>' +
+        '<button class="btn' + (t.verdict === 'no'  ? ' on' : '') + '" data-act="no"  data-i="' + i + '">不准</button>' +
+        '<button class="btn" data-act="edit" data-i="' + i + '">换个说法</button>' +
+      '</div></div>';
+  }
+
+  function paintThemes(){
+    $('#themes').outerHTML =
+      '<div id="themes" class="themes">' + themes.map(themeCard).join('') + '</div>';
+    paintVerdict();
+  }
+
+  // 事件委托挂在 document 上，重绘后不用重新绑定
+  document.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.theme .btn') : null;
+    if(!b) return;
+    const i = Number(b.getAttribute('data-i'));
+    const t = themes[i];
+    if(!t) return;
+
+    const act = b.getAttribute('data-act');
+
+    if(act === 'edit'){
+      themes.forEach(x => { x.editing = false; });
+      t.editing = true;
+      paintThemes();
+      const f = document.getElementById('ed-n-' + i);
+      if(f) f.focus();
+      return;
+    }
+    if(act === 'cancel'){
+      t.editing = false;
+      paintThemes();
+      return;
+    }
+    if(act === 'save'){
+      const nv = (document.getElementById('ed-n-' + i).value || '').trim();
+      const sv = (document.getElementById('ed-s-' + i).value || '').trim();
+      if(nv) t.name = nv;
+      if(sv) t.summary = sv;
+      t.edited = (t.name !== t.origName || t.summary !== t.origSummary);
+      t.editing = false;
+      // 改过说法本身就是一种认定
+      if(!t.verdict) t.verdict = 'yes';
+    }
+    if(act === 'yes') t.verdict = t.verdict === 'yes' ? '' : 'yes';
+    if(act === 'no')  t.verdict = t.verdict === 'no'  ? '' : 'no';
+
+    saveVerdicts();
+    paintThemes();
+  });
+
+  // ── 检索：零网络，全在本地 ─────────────────────────────
+  // 「可检索」是产品那句话里的第二个词。知乎自己的收藏夹是跨夹子搜不了的，
+  // 这正是档案比原地收藏夹多出来的价值。
+
+
+  // ── 会话 ──────────────────────────────────────────────────
+  // 服务端只给浏览器一串随机标识，OAuth Token 全程留在后端。
+  // 两条通道：Cookie 优先（官方要求的承载方式，XSS 读不到），
+  // 请求头兜底（静态托管和云函数跨站，Cookie 在这里是第三方 Cookie，
+  // 可能被浏览器拦掉，只走 Cookie 会让一部分人登不上）。
+
+  const SKEY = 'boya.sid';
+  let SID = '';
+  let viewer = null;
+
+  // 回调把标识放在 URL 片段里 —— 片段不会发给服务器、不进访问日志。
+  // 读完立刻从地址栏抹掉，免得留在浏览器历史里。
+  (function takeSidFromHash(){
+    const m = location.hash.match(/(?:^|[#&])s=([0-9a-f]{64})/);
+    if(!m) return;
+    SID = m[1];
+    history.replaceState(null, '', location.pathname + location.search);
+  })();
+
+  function authHeaders(extra){
+    const h = Object.assign({ accept: 'application/json' }, extra || {});
+    if(SID) h['X-Boya-Session'] = SID;
+    return h;
+  }
+
+  async function askMe(headers){
+    try{
+      const r = await fetch(API_BASE + '/auth/me',
+        headers ? { headers: headers } : { credentials: 'include' });
+      if(!r.ok) return null;
+      return await r.json();
+    }catch(e){ return null; }
+  }
+
+  async function resolveSession(){
+    // 先不带请求头问一次：Cookie 要是能用，就别把标识存进 localStorage，
+    // 否则 HttpOnly 挡 XSS 的意义就被自己抵消了。
+    const byCookie = await askMe(null);
+    if(byCookie && byCookie.ok){
+      viewer = byCookie; SID = '';
+      try{ localStorage.removeItem(SKEY); }catch(e){}
+      return true;
+    }
+
+    if(!SID){ try{ SID = localStorage.getItem(SKEY) || ''; }catch(e){} }
+    if(!SID) return false;
+
+    const byHeader = await askMe({ 'X-Boya-Session': SID });
+    if(!byHeader || !byHeader.ok){
+      SID = '';
+      try{ localStorage.removeItem(SKEY); }catch(e){}
+      return false;
+    }
+    viewer = byHeader;
+    try{ localStorage.setItem(SKEY, SID); }catch(e){}
+    return true;
+  }
+
+  function paintViewer(){
+    if(!viewer) return;
+    const el = $('#viewer-flag');
+    el.innerHTML =
+      '<span>' + (viewer.mock
+        ? '演示会话：只能看到公开收藏夹，私密内容不会读取'
+        : '已登录：' + esc(viewer.name || '知乎用户')) +
+      '</span><button class="out" id="btn-logout">退出</button>';
+    el.classList.add('on');
+    $('#btn-logout').addEventListener('click', async function(){
+      try{
+        await fetch(API_BASE + '/auth/logout',
+          { headers: authHeaders(), credentials: 'include' });
+      }catch(e){}
+      try{ localStorage.removeItem(SKEY); }catch(e){}
+      location.href = location.pathname;
+    });
+  }
+
+  function needLogin(){
+    $('#overview').outerHTML =
+      '<div id="overview" class="state">还没登录。点上面的「用知乎账号登录」生成你自己的档案，' +
+      '或者先看一个<a href="?demo=1">示例</a>。</div>';
+    $('#folders').outerHTML = '<div id="folders" class="state">等待登录</div>';
+    $('#themes').outerHTML = '<div id="themes" class="state">登录后才会归纳主题</div>';
+    $('#timeline').outerHTML = '<div id="timeline" class="state">登录后显示你的收藏时间线</div>';
+    $('#followees').outerHTML = '<div id="followees" class="state">登录后显示你关注的人</div>';
+  }
+
+  const expanded = new Set();   // 哪些夹子已展开全部
+  const SHOW = 5;
+
+  function hl(text, q){
+    const t = esc(text || '');
+    if(!q) return t;
+    const n = esc(q), nl = n.toLowerCase();
+    if(!nl) return t;
+    const out = [];
+    let rest = t, i;
+    while((i = rest.toLowerCase().indexOf(nl)) >= 0){
+      out.push(rest.slice(0, i), '<mark>', rest.slice(i, i + n.length), '</mark>');
+      rest = rest.slice(i + n.length);
+    }
+    out.push(rest);
+    return out.join('');
+  }
+
+  function itemLi(it, q){
+    const by = (it.author && it.author.name) || it.author || '';
+    return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+      hl(it.title || '(无标题)', q) +
+      (by ? '<span class="by2"> · ' + hl(by, q) + '</span>' : '') +
+      '</a></li>';
+  }
+
+  function folderBlock(f){
+    const open = expanded.has(f.token);
+    const list = open ? f.items : f.items.slice(0, SHOW);
+    const rest = f.items.length - list.length;
+    return '<div class="folder" data-token="' + esc(f.token) + '">' +
+      '<div class="fh">' +
+        '<span class="fn">' + esc(f.title) +
+          (f.isPublic === false ? '<span class="priv">私密</span>' : '') +
+        '</span>' +
+        '<span class="fc">' + f.items.length + ' 条</span>' +
+      '</div>' +
+      (f.description ? '<div class="fd">' + esc(f.description) + '</div>' : '') +
+      (f.items.length
+        ? '<ul class="items">' + list.map(it => itemLi(it, '')).join('') +
+          (rest > 0
+            ? '<li class="more" data-open="' + esc(f.token) + '">展开剩下的 ' + rest + ' 条</li>'
+            : (open && f.items.length > SHOW
+                ? '<li class="more" data-close="' + esc(f.token) + '">收起</li>' : '')) +
+          '</ul>'
+        : '<div class="fd">这个夹子还是空的</div>') +
+    '</div>';
+  }
+
+  function renderFolders(){
+    $('#folders').outerHTML =
+      '<div id="folders" class="folders">' + folderData.map(folderBlock).join('') + '</div>';
+  }
+
+  function renderHits(q){
+    const k = q.toLowerCase();
+    const hits = records.filter(r =>
+      (r.title + ' ' + r.author + ' ' + r.folder + ' ' + r.summary).toLowerCase().indexOf(k) >= 0
+    );
+    $('#qhint').textContent = hits.length ? '命中 ' + hits.length + ' 条' : '没有命中';
+    $('#folders').outerHTML = hits.length
+      ? '<div id="folders" class="hits">' + hits.map(r =>
+          '<div class="hit">' +
+            '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + hl(r.title, q) + '</a>' +
+            '<div class="meta"><span class="tag">' + hl(r.folder, q) + '</span>' +
+              (r.author ? hl(r.author, q) : '佚名') + '</div>' +
+          '</div>').join('') + '</div>'
+      : '<div id="folders" class="state">「' + esc(q) + '」在这份档案里没有出现。</div>';
+  }
+
+  function refreshList(){
+    const q = ($('#q').value || '').trim();
+    if(q){ renderHits(q); }
+    else { $('#qhint').textContent = '共 ' + records.length + ' 条'; renderFolders(); }
+  }
+
+  // ── 收藏时间线：按收藏时间（favTime）看分布 ──────────────────
+  // 数据全在 records 里，不碰后端、不耗额度。跨度大按月分桶，跨度小按天，
+  // 这样养号早期（集中在几天）和长期用户（铺开在几个月）都显示得合理。
+  function renderTimeline(){
+    const host = $('#timeline');
+    if(!host) return;
+    const dated = records.filter(r => r.favTime && r.favTime > 0);
+    if(!dated.length){
+      host.className = 'state';
+      host.textContent = '这批收藏没有带收藏时间，排不了时间线。';
+      return;
+    }
+    const times = dated.map(r => r.favTime);
+    const spanDays = (Math.max.apply(null, times) - Math.min.apply(null, times)) / 86400;
+    const byMonth = spanDays > 70;   // 超过约两个月就按月，否则按天
+
+    const buckets = new Map();       // key → { n, ts }
+    dated.forEach(r => {
+      const d = new Date(r.favTime * 1000);
+      const key = byMonth
+        ? d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+        : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      if(!buckets.has(key)) buckets.set(key, { n: 0, ts: r.favTime });
+      buckets.get(key).n++;
+    });
+
+    const keys = Array.from(buckets.keys()).sort().reverse();   // 新 → 旧
+    const maxN = Math.max.apply(null, keys.map(k => buckets.get(k).n));
+    const rows = keys.map(k => {
+      const b = buckets.get(k), d = new Date(b.ts * 1000);
+      const lab = byMonth
+        ? d.getFullYear() + '年' + (d.getMonth() + 1) + '月'
+        : (d.getMonth() + 1) + '/' + d.getDate();
+      const pct = Math.max(4, Math.round(b.n / maxN * 100));
+      return '<div class="tlrow"><span class="lab">' + esc(lab) + '</span>' +
+        '<span class="tlbar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="cnt">' + b.n + ' 条</span></div>';
+    }).join('');
+
+    const recent = dated.slice().sort((a, b) => b.favTime - a.favTime).slice(0, 8).map(r => {
+      const d = new Date(r.favTime * 1000);
+      return '<li><span class="rd">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span>' +
+        '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
+        esc(r.title || '(无标题)') + '</a></li>';
+    }).join('');
+
+    host.className = '';
+    host.innerHTML = '<div class="tl">' + rows + '</div>' +
+      (recent ? '<div class="subh">最近收藏</div><ul class="recent">' + recent + '</ul>' : '');
+  }
+
+  // ── 你关注的人：从关注列表的 headline 呈现你的关注领域 ──────────
+  // 只罗列公开简介，按关注者数降序。不做领域聚类——那会落进「替用户下结论」，
+  // 违反红线；领域长什么样由用户自己看。
+  function fmtFollowers(n){
+    if(!n) return '';
+    if(n >= 1e8) return (n / 1e8).toFixed(1).replace(/\.0$/, '') + ' 亿关注者';
+    if(n >= 1e4) return (n / 1e4).toFixed(1).replace(/\.0$/, '') + ' 万关注者';
+    return n + ' 关注者';
+  }
+  function renderFollowees(){
+    const host = $('#followees');
+    if(!host) return;
+    if(!followees || !followees.length){
+      host.className = 'state';
+      host.textContent = isDemo
+        ? '示例档案未包含关注列表。'
+        : '没能读到你的关注列表，或者你还没有关注任何人。';
+      return;
+    }
+    const list = followees.slice().sort((a, b) => (b.followerCount || 0) - (a.followerCount || 0));
+    host.className = '';
+    host.innerHTML = '<div class="flw">' + list.map(u => {
+      const name = esc(u.name || '知乎用户');
+      return '<div class="flwc">' +
+        '<div class="fln">' + (u.url
+          ? '<a href="' + esc(u.url) + '" target="_blank" rel="noopener">' + name + '</a>'
+          : name) + '</div>' +
+        (u.headline ? '<div class="flh">' + esc(u.headline) + '</div>' : '') +
+        (u.followerCount ? '<div class="flf">' + esc(fmtFollowers(u.followerCount)) + '</div>' : '') +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  // ── 带走：导出在浏览器里完成，不经过服务器 ──────────────
+  // 平台的 tools 额度一天只有 10 次，导出绝不能走服务端；
+  // 而且「我的档案」本来就不该为了导出再上传一次。
+
+  function stamp(){
+    const d = new Date(), z = n => (n < 10 ? '0' : '') + n;
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  }
+
+  function download(name, text, mime){
+    const url = URL.createObjectURL(new Blob([text], { type: mime + ';charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function buildMarkdown(){
+    const L = [];
+    L.push('# 我的知乎知识档案', '');
+    L.push('> 由伯牙整理于 ' + stamp() + ' · ' +
+           folderData.length + ' 个收藏夹 / ' + records.length + ' 条收藏', '');
+
+    const kept = themes.filter(t => t.verdict === 'yes');
+    if(kept.length){
+      L.push('## 这段时间我在意的', '');
+      kept.forEach(t => {
+        L.push('### ' + t.name, '', t.summary, '');
+        if(t.evidence && t.evidence.length){
+          L.push('依据：');
+          t.evidence.forEach(title => {
+            const u = itemUrl.get(title);
+            L.push('- ' + (u ? '[' + title + '](' + u + ')' : title));
+          });
+          L.push('');
+        }
+      });
+      L.push('*以上主题由我本人逐条确认，伯牙只负责从收藏里归纳，不替我下结论。*', '');
+    }
+
+    L.push('## 收藏夹', '');
+    folderData.forEach(f => {
+      L.push('### ' + f.title + ' · ' + f.items.length + ' 条' +
+             (f.isPublic === false ? '（私密）' : ''));
+      if(f.description) L.push('', '*' + f.description + '*');
+      L.push('');
+      f.items.forEach(it => {
+        const by = (it.author && it.author.name) ? ' — ' + it.author.name : '';
+        L.push('- [' + (it.title || '(无标题)') + '](' + it.url + ')' + by);
+      });
+      L.push('');
+    });
+
+    if(followees.length){
+      L.push('## 我关注的', '');
+      followees.slice().sort((a, b) => (b.followerCount || 0) - (a.followerCount || 0)).forEach(u => {
+        const h = u.headline ? ' — ' + u.headline : '';
+        L.push('- ' + (u.url ? '[' + (u.name || '知乎用户') + '](' + u.url + ')' : (u.name || '知乎用户')) + h);
+      });
+      L.push('');
+    }
+
+    L.push('---', '', '由伯牙生成 · 知乎黑客松 S3 参赛作品');
+    return L.join('\n');
+  }
+
+  function buildJSON(){
+    return JSON.stringify({
+      generatedAt: Math.floor(Date.now() / 1000),
+      source: 'boya',
+      stats: { folderCount: folderData.length, itemCount: records.length, followeeCount: followees.length },
+      themes: themes.map(t => ({
+        name: t.name, summary: t.summary, evidence: t.evidence,
+        confirmedByUser: t.verdict === 'yes',
+        rejectedByUser: t.verdict === 'no',
+        rewrittenByUser: !!t.edited
+      })),
+      folders: folderData,
+      followees: followees
+    }, null, 2);
+  }
+
+  // 读完之前不开放，避免导出到半份档案
+  function enableTools(){
+    const q = $('#q');
+    q.disabled = false;
+    q.placeholder = '搜标题、答主、收藏夹名…';
+    $('#qhint').textContent = '共 ' + records.length + ' 条';
+    $('#exp-md').disabled = false;
+    $('#exp-json').disabled = false;
+    renderFolders();
+    renderTimeline();
+  }
+
+  $('#q').addEventListener('input', refreshList);
+  $('#exp-md').addEventListener('click', () =>
+    download('知乎知识档案-' + stamp() + '.md', buildMarkdown(), 'text/markdown'));
+  $('#exp-json').addEventListener('click', () =>
+    download('知乎知识档案-' + stamp() + '.json', buildJSON(), 'application/json'));
+
+  // 展开 / 收起某个夹子
+  document.addEventListener('click', function(e){
+    const m = e.target.closest ? e.target.closest('.items .more') : null;
+    if(!m) return;
+    const open = m.getAttribute('data-open'), close = m.getAttribute('data-close');
+    // 加载过程中那版 .more 只是提示文字，没有这两个属性，点了不该重绘
+    if(!open && !close) return;
+    if(open) expanded.add(open);
+    if(close) expanded.delete(close);
+    renderFolders();
+  });
+
+  async function loadThemes(){
+    const feed = records.map(r => ({ title: r.title, folder: r.folder }));
+    if(feed.length < 4){
+      $('#themes').outerHTML =
+        '<div id="themes" class="state">收藏条目太少（' + feed.length +
+        ' 条），再收几条就能归纳了。</div>';
+      return;
+    }
+
+    const fp = fingerprint(feed);
+    const cached = recall(CKEY);
+
+    if(cached && cached.fp === fp && Array.isArray(cached.themes)){
+      themes = cached.themes;
+    }else{
+      $('#themes').outerHTML =
+        '<div id="themes" class="state"><span class="spin"></span>正在从 ' +
+        feed.length + ' 条收藏里归纳…</div>';
+      try{
+        const r = await fetch(API_BASE + '/api/themes', {
+          method: 'POST',
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          credentials: 'include',
+          body: JSON.stringify({ items: feed })
+        });
+        const d = await r.json();
+        if(!r.ok || !Array.isArray(d.themes)) throw new Error(d.error || '归纳失败');
+        themes = d.themes;
+        store(CKEY, { fp: fp, themes: themes, at: Date.now() });
+      }catch(e){
+        $('#themes').outerHTML =
+          '<div id="themes" class="state err">没能归纳主题：' +
+          esc(e.message || '未知错误') + '。收藏夹内容不受影响。</div>';
+        return;
+      }
+    }
+
+    themes.forEach((t, i) => {
+      t.key = t.key || ('t' + i + ':' + t.name);
+      t.origName = t.origName || t.name;
+      t.origSummary = t.origSummary || t.summary;
+      t.verdict = t.verdict || '';
+      t.editing = false;
+    });
+    applyVerdicts();
+    paintThemes();
+  }
+
+  // 示例模式读一份静态 JSON，不走接口
+  async function loadDemo(){
+    $('#demo-flag').classList.add('on');
+    const d = await getJSON('./demo-archive.json');
+    counts.folderCount = d.folderCount;
+    counts.itemCount = d.itemCount;
+    counts.followeeCount = d.followeeCount;
+    counts.contentCount = d.contentCount;
+    paintOverview();
+    paintSkeleton(d.folders);
+    (d.folders || []).forEach(f => {
+      fillFolder(f.token, f.items || []);
+      registerFolder(f, f.items || []);
+    });
+    followees = d.followees || [];
+    renderFollowees();
+    enableTools();
+    await loadThemes();
+  }
+
+  // 真实模式：骨架 → 逐夹填充 → 侧边数据。首屏只等一次上游调用。
+  async function loadLive(){
+    if(!(await resolveSession())){
+      needLogin();
+      return;
+    }
+    paintViewer();
+    paintOverview();
+    const skel = await getJSON(API_BASE + '/api/skeleton');
+    const folders = skel.folders || [];
+    setCount('folderCount', folders.length);
+    paintSkeleton(folders);
+
+    let total = 0;
+    const fillAll = runLimited(folders, 3, async f => {
+      try{
+        const r = await getJSON(API_BASE + '/api/folder?token=' + encodeURIComponent(f.token));
+        total += r.items.length;
+        fillFolder(f.token, r.items);
+        registerFolder(f, r.items);
+      }catch(e){
+        fillFolder(f.token, [], e.message);
+      }
+      setCount('itemCount', total);
+    });
+
+    const side = getJSON(API_BASE + '/api/side').then(s => {
+      setCount('followeeCount', s.followeeCount);
+      setCount('contentCount', s.contentCount);
+      followees = s.followees || [];
+      renderFollowees();
+    }).catch(() => {
+      setCount('followeeCount', '—');
+      setCount('contentCount', '—');
+      renderFollowees();
+    });
+
+    await Promise.all([fillAll, side]);
+    // 归纳要等收藏全部到位，否则主题会偏。不阻塞上面已经画好的内容。
+    enableTools();
+    await loadThemes();
+  }
+
+  $('#btn-demo').addEventListener('click', function(){
+    location.search = '?demo=1';
+  });
+
+  $('#btn-login').setAttribute('href', API_BASE + '/auth/login');
+
+  (isDemo ? loadDemo() : loadLive()).catch(e => {
+    // 额度耗尽、鉴权失败等都要有真实提示 —— 官方提交检查第 7 条
+    fail(e.message || '没能读到档案，稍后再试。');
+  });
+})();
+</script>
+</body>
+</html>
