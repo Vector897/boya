@@ -9,6 +9,8 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # 兜底：任何一步卡住都不该让整个 job 耗到默认的 6 小时
+    timeout-minutes: 15
     env:
       ENV_ID: hello-test-d3gujp80qb568a831
       HOSTING_PATH: boya
@@ -21,11 +23,42 @@ jobs:
         with:
           node-version: "20"
 
+      # 先检查密钥齐不齐，再碰任何东西。
+      # 两个真实教训：
+      #  1. CLOUDBASE_API_KEY 为空时 tcb login 会退化成设备码交互登录，
+      #     在 CI 里没人去浏览器点确认，白等 10 分钟才超时失败
+      #  2. 更危险的是其余几个：缺了也不会报错，会被当成空字符串写进
+      #     云函数环境变量照常部署。ZHIHU_ACCESS_SECRET 一旦为空，线上立刻瘫痪
+      - name: Check required secrets
+        env:
+          CLOUDBASE_API_KEY: ${{ secrets.CLOUDBASE_API_KEY }}
+          ZHIHU_ACCESS_SECRET: ${{ secrets.ZHIHU_ACCESS_SECRET }}
+          BOYA_STORAGE_PREFIX: ${{ secrets.BOYA_STORAGE_PREFIX }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          ZHIHU_OAUTH_APP_ID: ${{ secrets.ZHIHU_OAUTH_APP_ID }}
+        run: |
+          missing=""
+          for name in CLOUDBASE_API_KEY ZHIHU_ACCESS_SECRET BOYA_STORAGE_PREFIX DEEPSEEK_API_KEY; do
+            eval "value=\$$name"
+            if [ -z "$value" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::缺少仓库 Secret:$missing —— 在 Settings → Secrets and variables → Actions 补齐后重跑"
+            exit 1
+          fi
+          # OAuth 凭证 12/05 创建项目后才由赛事页面分配，在那之前缺失是正常的
+          if [ -z "$ZHIHU_OAUTH_APP_ID" ]; then
+            echo "::warning::ZHIHU_OAUTH_APP_ID 未配置，本次部署的登录功能不可用（12/05 前属正常）"
+          fi
+          echo "密钥检查通过"
+
       - name: Install CloudBase CLI
         run: npm install -g @cloudbase/cli
 
-      # 环境级 API Key，只对 ENV_ID 这一个环境有效，泄露影响范围最小
+      # 环境级 API Key，只对 ENV_ID 这一个环境有效，泄露影响范围最小。
+      # 加超时是因为万一又退化成交互登录，2 分钟就该掐掉而不是干等
       - name: Login to CloudBase
+        timeout-minutes: 2
         run: tcb login --cloudbase-api-key "$CLOUDBASE_API_KEY" -e "$ENV_ID"
         env:
           CLOUDBASE_API_KEY: ${{ secrets.CLOUDBASE_API_KEY }}
