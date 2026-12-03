@@ -166,6 +166,40 @@
              overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .flwc .flf{color:var(--faint);font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}
 
+  .tlnote{margin:14px 0 0;padding:12px 15px;border-radius:11px;background:var(--panel);
+          border:1px solid var(--line);color:var(--dim);font-size:13.5px;line-height:1.75}
+  .tlnote b{color:var(--fg);font-weight:600}
+  /* ⚠️ 栅格溢出修正
+     栅格子项默认 min-width:auto，不会收缩到内容宽度以下。而标题用了
+     white-space:nowrap + ellipsis，于是最长的那条标题把整列撑开 ——
+     实测移动端 375px 视口下文档宽度变成 2898px，整页能横着拖。
+     单列栅格显式写成 minmax(0,1fr)，并给子项 min-width:0，省略号才会真的生效。*/
+  .folders, .items, .themes, .theme .ev, .hits, .tl, .recent, .flw{
+    grid-template-columns:minmax(0,1fr)}
+  @media(min-width:620px){ .flw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+  .folder, .items li, .theme, .theme .ev li, .hit, .tlrow, .recent li, .flwc{min-width:0}
+  /* 多列栅格的子列同样要能收缩 */
+  .tlrow > *, .recent li > *{min-width:0}
+  .recent li a, .hit a, .theme .ev li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* 首屏按访客意图分流：示例模式的访客已经在看示例了，
+     「先看示例」卡和「跳转会出现中间页」的提示对他们是纯噪音，占掉的是
+     本该用来展示档案本身的首屏高度。 */
+  body.is-demo .only-live{display:none}
+
+  /* 权限说明：在「要不要授权」这个决定点上很关键，但不该一直占首屏。
+     折叠起来，摘要那行始终可见，信号不丢。非示例模式下默认展开。 */
+  .scope-d{margin:14px 0 0;max-width:40em}
+  /* 用普通文字流而不是 flex：375px 下 flex-wrap 会把这行拆成三段，很碎 */
+  .scope-d > summary{list-style:none;cursor:pointer;color:var(--faint);
+       font-size:13px;line-height:1.75}
+  .scope-d > summary::-webkit-details-marker{display:none}
+  .scope-d > summary b{color:var(--dim);font-weight:600}
+  .scope-d > summary .more-t{color:var(--accent);white-space:nowrap;margin-left:8px}
+  .scope-d > summary .more-t::after{content:" ▾"}
+  .scope-d[open] > summary .more-t::after{content:" ▴"}
+  .scope-d > summary:hover .more-t{text-decoration:underline}
+  .scope-d .scope{margin:8px 0 0}
   footer{margin:72px 0 48px;padding-top:22px;border-top:1px solid var(--line);
          color:var(--faint);font-size:13px}
   .demo-flag{display:none;margin:0 0 20px;padding:11px 15px;border-radius:10px;
@@ -186,7 +220,7 @@
 
     <div class="entries">
       <!-- 抄自 S2 二等奖「知乎·回响」：示例入口是一级入口，不是藏起来的 debug 模式 -->
-      <button class="entry primary" id="btn-demo">
+      <button class="entry primary only-live" id="btn-demo">
         <div class="t">先看一个示例 →</div>
         <div class="d">不用登录，完整看一遍档案长什么样</div>
       </button>
@@ -199,16 +233,18 @@
 
     <!-- 腾讯云默认域名对浏览器跳转强制插一个「风险提醒」中间页（HTTP 404），
          去不掉（唯一办法是自定义域名+ICP备案）。预先告知，避免用户以为登录失败。 -->
-    <p class="scope" style="margin-top:12px">
+    <p class="scope only-live" style="margin-top:12px">
       跳转过程中如果出现腾讯云测试域名的「风险提醒」页面，点一下「确定访问」就能继续，不是登录失败。
     </p>
 
-    <p class="scope">
-      <b>伯牙只读不写。</b>
-      授权后仅读取你的收藏夹、关注列表与创作列表用于生成档案，
-      <b>不会进行点赞、关注、评论、发布等任何写操作</b>。
-      档案默认私有，不对外展示；其中可能包含你的私密收藏夹内容，仅你本人可见。
-    </p>
+    <details class="scope-d" id="scope-d">
+      <summary><b>伯牙只读不写</b>，不做点赞、关注、评论、发布等任何写操作。<span class="more-t">权限详情</span></summary>
+      <p class="scope">
+        授权后仅读取你的收藏夹、关注列表与创作列表用于生成档案。
+        档案默认私有，不对外展示；其中可能包含你的私密收藏夹内容，仅你本人可见。
+        伯牙不会推断你的性格或能力，归纳出的主题需要你逐条确认才会进入档案。
+      </p>
+    </details>
   </header>
 
   <div class="demo-flag" id="demo-flag">正在查看示例档案（静态快照，不调用接口）</div>
@@ -283,6 +319,10 @@
   const $ = s => document.querySelector(s);
   const params = new URLSearchParams(location.search);
   const isDemo = params.get('demo') === '1';
+  // 首屏分流靠这个类。脚本在 body 末尾，此时 body 已存在。
+  document.body.classList.add(isDemo ? 'is-demo' : 'is-live');
+  // 非示例模式下，用户正要决定是否授权，权限说明默认展开
+  if(!isDemo){ const d = document.getElementById('scope-d'); if(d) d.open = true; }
 
   // 云函数在独立域名下（静态托管是 *.tcloudbaseapp.com，函数是 *.app.tcloudbase.com），
   // 所以前端调用必须用绝对地址，写 /api 会打到静态托管上变成 404 NoSuchKey。
@@ -428,6 +468,8 @@
   const folderData = [];      // 收藏夹原始结构，用于重绘和导出
   const itemUrl  = new Map(); // 标题 → 原文链接，用于证据回溯
   let themes = [];
+  // 示例档案里随快照一起下发的、预先算好的主题。带指纹，对不上就不用。
+  let preset = null;
   let followees = [];         // 关注列表 {name,url,headline,followerCount}
 
   const MODE  = isDemo ? 'demo' : 'live';
@@ -489,7 +531,12 @@
     }
 
     const ev = t.evidence.map(title => {
-      const u = itemUrl.get(title);
+      // 精确匹配优先；对不上时按前缀找 —— 服务端可能截断过长标题，
+      // 截断后就匹配不到，证据会失去回原文的链接
+      let u = itemUrl.get(title);
+      if(!u && title.length > 40){
+        for(const [k, v] of itemUrl){ if(k.indexOf(title) === 0){ u = v; break; } }
+      }
       const label = esc(title);
       return '<li>' + (u
         ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + label + '</a>'
@@ -770,8 +817,23 @@
         esc(r.title || '(无标题)') + '</a></li>';
     }).join('');
 
+    // 跨度太短时必须说清楚，否则只看到两根柱子会以为是功能没做完。
+    // 示例档案用的是为参赛新建的账号，收藏集中在两天内——这件事瞒不住，也不该瞒。
+    // 顺带把这个视图真正的价值说出来：跨度越长越有意义。
+    const days = Math.max(1, Math.round(spanDays));
+    const note = spanDays < 14
+      ? '<div class="tlnote">这份档案的收藏集中在 <b>' + days + ' 天</b>内' +
+        (isDemo ? '——示例用的是为本次参赛新建的账号' : '') +
+        '，所以时间线很短。' +
+        '<b>收藏跨度越长，这张图越能看出兴趣的迁移</b>：' +
+        (isDemo
+          ? '用你自己的知乎账号登录，这里会展示你这些年的收藏节奏。'
+          : '等你攒够几个月的收藏，再回来看这里。') +
+        '</div>'
+      : '';
+
     host.className = '';
-    host.innerHTML = '<div class="tl">' + rows + '</div>' +
+    host.innerHTML = '<div class="tl">' + rows + '</div>' + note +
       (recent ? '<div class="subh">最近收藏</div><ul class="recent">' + recent + '</ul>' : '');
   }
 
@@ -932,7 +994,10 @@
     const fp = fingerprint(feed);
     const cached = recall(CKEY);
 
-    if(cached && cached.fp === fp && Array.isArray(cached.themes)){
+    if(preset && preset.fp === fp){
+      // 快照自带且没过期 —— 不发任何请求
+      themes = preset.themes;
+    }else if(cached && cached.fp === fp && Array.isArray(cached.themes)){
       themes = cached.themes;
     }else{
       $('#themes').outerHTML =
@@ -982,6 +1047,9 @@
       fillFolder(f.token, f.items || []);
       registerFolder(f, f.items || []);
     });
+    // 主题随快照预先算好，示例模式因此零 LLM 调用：省成本、零等待，
+    // 而且演示当天不受上游故障影响。指纹用于判断它是否已经过期。
+    preset = (Array.isArray(d.themes) && d.themesFor) ? { fp: d.themesFor, themes: d.themes } : null;
     followees = d.followees || [];
     renderFollowees();
     enableTools();

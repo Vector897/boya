@@ -98,7 +98,10 @@ async function summarize(items, apiKey) {
         .filter(e => known.has(e))
         .slice(0, 5)
     }))
-    .filter(t => t.evidence.length > 0);
+    // 一条依据撑不起一个主题。提示词里要求每个主题 2-5 条，但模型不一定遵守，
+    // 在这里强制 —— 否则会出现「这几条讲的是…」后面只跟一条证据的情况，
+    // 而且单条证据的「主题」本质上只是把那一条换了个说法。
+    .filter(t => t.evidence.length >= 2);
 
   return { ok: true, themes };
 }

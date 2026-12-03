@@ -215,7 +215,9 @@ exports.main = async (event) => {
     const items = (Array.isArray(body.items) ? body.items : [])
       .filter(it => it && typeof it.title === 'string' && it.title.trim())
       .map(it => ({
-        title: it.title.trim().slice(0, 120),
+        // 上限放宽到 300：实测有 209 字符的标题（专栏类），截到 120 会让
+        // 返回的证据和前端的完整标题对不上，点不回原文
+        title: it.title.trim().slice(0, 300),
         folder: typeof it.folder === 'string' ? it.folder.slice(0, 40) : ''
       }))
       .filter(it => {
