@@ -1,0 +1,40 @@
+name: Checks
+
+# 这个工作流只做检查，不部署。
+#
+# 为什么不自动部署：云函数的环境变量必须随部署一起下发，而 CI 只能从仓库
+# Secret 拼这些值。一旦本地用真实凭证部署过（例如接上知乎 OAuth 之后），
+# 任何一次 push 触发的自动部署都会用仓库里的值覆盖回去，把线上改坏。
+# 部署由维护者在本地执行，命令见 README。
+#
+# 检查项全部对应这个项目真实踩过的坑，见 tools/check.js 里的注释。
+# 本地跑同一个脚本：node tools/check.js
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # check.js 会真的 require 云函数并调一次 handler，
+      # 所以依赖必须装上，否则只能验到语法这一层
+      - name: Install function dependencies
+        run: |
+          npm install --prefix functions/api  --no-audit --no-fund
+          npm install --prefix functions/auth --no-audit --no-fund
+
+      - name: Run checks
+        run: node tools/check.js
