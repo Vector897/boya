@@ -32,16 +32,23 @@ jobs:
       - name: Check required secrets
         env:
           CLOUDBASE_API_KEY: ${{ secrets.CLOUDBASE_API_KEY }}
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
           ZHIHU_ACCESS_SECRET: ${{ secrets.ZHIHU_ACCESS_SECRET }}
           BOYA_STORAGE_PREFIX: ${{ secrets.BOYA_STORAGE_PREFIX }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           ZHIHU_OAUTH_APP_ID: ${{ secrets.ZHIHU_OAUTH_APP_ID }}
         run: |
           missing=""
-          for name in CLOUDBASE_API_KEY ZHIHU_ACCESS_SECRET BOYA_STORAGE_PREFIX DEEPSEEK_API_KEY; do
+          for name in ZHIHU_ACCESS_SECRET BOYA_STORAGE_PREFIX DEEPSEEK_API_KEY; do
             eval "value=\$$name"
             if [ -z "$value" ]; then missing="$missing $name"; fi
           done
+          # 登录凭证两种都接受：环境级 API Key（只对本环境有效，泄露面小，首选），
+          # 或腾讯云 CAM 永久密钥（账号级，官方 CI 文档给的方式）
+          if [ -z "$CLOUDBASE_API_KEY" ] && { [ -z "$TENCENT_SECRET_ID" ] || [ -z "$TENCENT_SECRET_KEY" ]; }; then
+            missing="$missing CLOUDBASE_API_KEY(或 TENCENT_SECRET_ID+TENCENT_SECRET_KEY)"
+          fi
           if [ -n "$missing" ]; then
             echo "::error::缺少仓库 Secret:$missing —— 在 Settings → Secrets and variables → Actions 补齐后重跑"
             exit 1
@@ -59,9 +66,20 @@ jobs:
       # 加超时是因为万一又退化成交互登录，2 分钟就该掐掉而不是干等
       - name: Login to CloudBase
         timeout-minutes: 2
-        run: tcb login --cloudbase-api-key "$CLOUDBASE_API_KEY" -e "$ENV_ID"
         env:
           CLOUDBASE_API_KEY: ${{ secrets.CLOUDBASE_API_KEY }}
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+        run: |
+          # 不要 echo 任何一个变量：一旦日志被外人看到等于密钥公开，
+          # Actions 的掩码只是兜底，不能当成保护
+          if [ -n "$CLOUDBASE_API_KEY" ]; then
+            echo "使用环境级 API Key 登录"
+            tcb login --cloudbase-api-key "$CLOUDBASE_API_KEY" -e "$ENV_ID"
+          else
+            echo "使用腾讯云 CAM 永久密钥登录"
+            tcb login --apiKeyId "$TENCENT_SECRET_ID" --apiKey "$TENCENT_SECRET_KEY"
+          fi
 
       # 只发 public/，不要把 .git 和云函数源码推到静态托管。
       # 直接部署仓库根目录会扫到 .git 的只读文件，报 exit code 6。
