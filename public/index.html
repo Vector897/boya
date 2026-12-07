@@ -226,8 +226,8 @@
       </button>
       <!-- 登录和 API 都在云函数域名下，和静态托管不是同一个域名，必须写全 -->
       <a class="entry" id="btn-login" href="#">
-        <div class="t">用知乎账号登录 →</div>
-        <div class="d">生成属于你自己的档案</div>
+        <div class="t">进入演示会话 →</div>
+        <div class="d">体验完整档案功能。OAuth 链路已实现，凭证入口随提交截止关闭</div>
       </a>
     </div>
 
@@ -681,7 +681,10 @@
     const el = $('#viewer-flag');
     el.innerHTML =
       '<span>' + (viewer.mock
-        ? '演示会话：只能看到公开收藏夹，私密内容不会读取'
+        ? '<b>演示会话</b> · 知乎 OAuth 链路已完整实现并端到端验证——授权跳转、回调换 token、' +
+          '服务端会话存储、退出清理。但 App ID / App Key 需从黑客松项目的编辑入口获取，' +
+          '该入口已随 12/07 提交截止关闭（官方答复：没有编辑入口无法看到 OAuth 的 id 与 key）。' +
+          '因此这里以演示会话展示完整档案功能，<b>只读取公开收藏夹</b>。'
         : '已登录：' + esc(viewer.name || '知乎用户')) +
       '</span><button class="out" id="btn-logout">退出</button>';
     el.classList.add('on');
@@ -697,7 +700,7 @@
 
   function needLogin(){
     $('#overview').outerHTML =
-      '<div id="overview" class="state">还没登录。点上面的「用知乎账号登录」生成你自己的档案，' +
+      '<div id="overview" class="state">还没进入会话。点上面的「进入演示会话」体验完整档案，' +
       '或者先看一个<a href="?demo=1">示例</a>。</div>';
     $('#folders').outerHTML = '<div id="folders" class="state">等待登录</div>';
     $('#themes').outerHTML = '<div id="themes" class="state">登录后才会归纳主题</div>';
