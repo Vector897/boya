@@ -558,6 +558,16 @@
   }
 
   function paintThemes(){
+    // 归纳结果可能为空：服务端要求每个主题至少有 2 条依据，收藏少又杂的时候
+    // 凑不出任何一组。这种情况要说清楚，不能只留一片空白。
+    if(!themes.length){
+      $('#themes').outerHTML =
+        '<div id="themes" class="state">这批收藏还没有形成能站得住的主题——' +
+        '一个主题至少要有两条内容互相印证，' +
+        '<b>单独一条不算</b>。再收几条同方向的，这里就会出现。</div>';
+      paintVerdict();
+      return;
+    }
     $('#themes').outerHTML =
       '<div id="themes" class="themes">' + themes.map(themeCard).join('') + '</div>';
     paintVerdict();

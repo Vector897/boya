@@ -200,11 +200,44 @@ exports.main = async (event) => {
     });
   }
 
+
+  if (!ACCESS_SECRET) {
+    return json(500, { error: '服务端未配置 ZHIHU_ACCESS_SECRET' });
+  }
+
+  // ── 身份校验：以下所有端点都要会话 ──────────────────────────
+  //
+  // 这一关之前，/api/skeleton 是完全公开的 —— 任何人拿到 URL 就能读到
+  // Access Secret 所属账号的全部收藏夹，私密夹也在内。这是个真实的泄露口，
+  // 加会话这一层的首要目的就是堵住它。
+  const sess = await session.get(session.readSid(event));
+  if (!sess) {
+    return json(401, { error: '请先登录', needLogin: true });
+  }
+
+  const isMock = Boolean(sess.mock);
+
+  // 官方红线：「Token 过期或鉴权失败时停止读取，不切换到 Access Secret 所属账号」。
+  // 真实会话一旦没有可用 token 就直接拒绝，绝不静默降级 —— 那会让用户看到别人的档案。
+  if (!isMock && !sess.oauthToken) {
+    return json(401, { error: '授权已失效，请重新登录', needLogin: true });
+  }
+
+  // Mock 会话（仅 BOYA_MOCK_OAUTH=1 时存在）读的是 Access Secret 所属账号，
+  // 但只放行建会话时固化下来的公开收藏夹白名单，私密内容一条都拿不到。
+  const oauthToken = isMock ? null : sess.oauthToken;
+  const allowed = Array.isArray(sess.allowedFolders) ? sess.allowedFolders : [];
+  const visible = f => !isMock || allowed.indexOf(String(f.UrlToken)) >= 0;
+
+  const query = readQuery(event);
+
   // ── /themes：把前端已有的标题归纳成主题 ──────────────────────
   // 刻意不在这里重新调知乎接口。前端渐进加载跑完后手里已经握有全部标题，
   // 直接 POST 上来即可，于是主题归纳完全不消耗开放平台额度 —— 演示时
   // 哪怕当日额度已耗尽，这个功能照样能跑。
-  // 也因此它放在 ACCESS_SECRET 校验之前：它不依赖知乎凭证。
+  // 它不消耗知乎额度，但**仍然要求会话**：示例模式的主题是随快照预计算的，
+  // 不走这个接口，所以这里收紧不会影响未登录体验。开放给匿名调用等于
+  // 把大模型额度暴露给任何人，而且没有速率限制。
   if (route === '/themes') {
     if (!DEEPSEEK_API_KEY) {
       return json(503, { error: '服务端未配置 DEEPSEEK_API_KEY' });
@@ -241,36 +274,6 @@ exports.main = async (event) => {
     // 结果是草稿：前端会让用户逐条确认或改写，最终那句话由用户拍板。
     return json(200, { themes: r.themes, basedOn: items.length, draft: true });
   }
-
-  if (!ACCESS_SECRET) {
-    return json(500, { error: '服务端未配置 ZHIHU_ACCESS_SECRET' });
-  }
-
-  // ── 身份校验：以下所有端点都要会话 ──────────────────────────
-  //
-  // 这一关之前，/api/skeleton 是完全公开的 —— 任何人拿到 URL 就能读到
-  // Access Secret 所属账号的全部收藏夹，私密夹也在内。这是个真实的泄露口，
-  // 加会话这一层的首要目的就是堵住它。
-  const sess = await session.get(session.readSid(event));
-  if (!sess) {
-    return json(401, { error: '请先登录', needLogin: true });
-  }
-
-  const isMock = Boolean(sess.mock);
-
-  // 官方红线：「Token 过期或鉴权失败时停止读取，不切换到 Access Secret 所属账号」。
-  // 真实会话一旦没有可用 token 就直接拒绝，绝不静默降级 —— 那会让用户看到别人的档案。
-  if (!isMock && !sess.oauthToken) {
-    return json(401, { error: '授权已失效，请重新登录', needLogin: true });
-  }
-
-  // Mock 会话（仅 BOYA_MOCK_OAUTH=1 时存在）读的是 Access Secret 所属账号，
-  // 但只放行建会话时固化下来的公开收藏夹白名单，私密内容一条都拿不到。
-  const oauthToken = isMock ? null : sess.oauthToken;
-  const allowed = Array.isArray(sess.allowedFolders) ? sess.allowedFolders : [];
-  const visible = f => !isMock || allowed.indexOf(String(f.UrlToken)) >= 0;
-
-  const query = readQuery(event);
 
   // ── 渐进加载的三个端点 ────────────────────────────────────
   // 整份档案要串 11 次上游调用，一次性返回要 6–10 秒。
