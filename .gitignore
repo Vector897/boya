@@ -9,7 +9,6 @@ API.txt
 cloudbaserc.local.json
 
 # 文档不入公开仓（只推有功能作用的代码）
-README.md
 
 .DS_Store
 Thumbs.db
